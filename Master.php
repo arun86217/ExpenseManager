@@ -46,7 +46,11 @@ AND status='active'
 
             $day = date('d', strtotime($start));
 
-            if (date('d') == $day) {
+            $currentMonth = date("Y-m");
+
+            $dueDate = $currentMonth . "-" . $day;
+
+            if($today >= $dueDate){
 
                 $check = $this->querySingle("
 SELECT COUNT(*)

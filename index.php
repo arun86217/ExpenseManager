@@ -1,9 +1,9 @@
 <?php
-require_once('auth.php');
-require_once('DBConnection.php');
-require_once('Master.php');
+require_once("auth.php");
+require_once("DBConnection.php");
+require_once("Master.php");
 
-$page = $_GET['page'] ?? 'home';
+$page = $_GET['page'] ?? "home";
 
 $title = ucfirst($page);
 ?>
@@ -33,49 +33,60 @@ $title = ucfirst($page);
 
 <a class="navbar-brand" href="./">Finance Tracker</a>
 
-<ul class="navbar-nav">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+
+<ul class="navbar-nav me-auto">
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'home') ? 'active' : '' ?>" href="./">Dashboard</a>
+<a class="nav-link <?= ($page=="home")?'active':'' ?>" href="./">Dashboard</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'expenses') ? 'active' : '' ?>" href="?page=expenses">Expenses</a>
+<a class="nav-link <?= ($page=="expenses")?'active':'' ?>" href="?page=expenses">Expenses</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'earnings') ? 'active' : '' ?>" href="?page=earnings">Earnings</a>
+<a class="nav-link <?= ($page=="earnings")?'active':'' ?>" href="?page=earnings">Earnings</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'subscriptions') ? 'active' : '' ?>" href="?page=subscriptions">Subscriptions</a>
+<a class="nav-link <?= ($page=="subscriptions")?'active':'' ?>" href="?page=subscriptions">Subscriptions</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'dues') ? 'active' : '' ?>" href="?page=dues">Upcoming Dues</a>
+<a class="nav-link <?= ($page=="dues")?'active':'' ?>" href="?page=dues">Upcoming Dues</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'wallet') ? 'active' : '' ?>" href="?page=wallet">Wallet</a>
+<a class="nav-link <?= ($page=="wallet")?'active':'' ?>" href="?page=wallet">Wallet</a>
 </li>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'reports') ? 'active' : '' ?>" href="?page=reports">Reports</a>
+<a class="nav-link <?= ($page=="reports")?'active':'' ?>" href="?page=reports">Reports</a>
 </li>
 
-<?php if ($_SESSION['type'] == 1): ?>
+<?php if($_SESSION['type']==1): ?>
 
 <li class="nav-item">
-<a class="nav-link <?= ($page == 'users') ? 'active' : '' ?>" href="?page=users">Users</a>
+<a class="nav-link <?= ($page=="users")?'active':'' ?>" href="?page=users">Users</a>
 </li>
 
 <?php endif; ?>
 
 </ul>
 
-<div class="text-white ms-auto">
+<span class="navbar-text text-white me-3">
 Hello <?= $_SESSION['fullname'] ?>
-<a class="btn btn-sm btn-outline-light ms-2" href="LoginRegistration.php?a=logout">Logout</a>
+</span>
+
+<a class="btn btn-sm btn-outline-light" href="LoginRegistration.php?a=logout">
+Logout
+</a>
+
 </div>
 
 </div>
@@ -86,12 +97,12 @@ Hello <?= $_SESSION['fullname'] ?>
 
 <?php
 
-$file = $page.'.php';
+$file = $page.".php";
 
-if (file_exists($file)) {
-    include($file);
-} else {
-    echo '<h3>Page not found</h3>';
+if(file_exists($file)){
+include($file);
+}else{
+echo "<h3>Page not found</h3>";
 }
 
 ?>
