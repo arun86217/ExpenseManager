@@ -1,8 +1,8 @@
 /*!
-  * Bootstrap v5.1.0 (https://getbootstrap.com/)
-  * Copyright 2011-2021 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
-  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
-  */
+ * Bootstrap v5.1.0 (https://getbootstrap.com/)
+ * Copyright 2011-2021 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+ */
 import * as Popper from '@popperjs/core';
 
 /**
@@ -15,12 +15,15 @@ const MAX_UID = 1000000;
 const MILLISECONDS_MULTIPLIER = 1000;
 const TRANSITION_END = 'transitionend'; // Shoutout AngusCroll (https://goo.gl/pxwQGp)
 
-const toType = obj => {
+const toType = (obj) => {
   if (obj === null || obj === undefined) {
     return `${obj}`;
   }
 
-  return {}.toString.call(obj).match(/\s([a-z]+)/i)[1].toLowerCase();
+  return {}.toString
+    .call(obj)
+    .match(/\s([a-z]+)/i)[1]
+    .toLowerCase();
 };
 /**
  * --------------------------------------------------------------------------
@@ -28,8 +31,7 @@ const toType = obj => {
  * --------------------------------------------------------------------------
  */
 
-
-const getUID = prefix => {
+const getUID = (prefix) => {
   do {
     prefix += Math.floor(Math.random() * MAX_UID);
   } while (document.getElementById(prefix));
@@ -37,7 +39,7 @@ const getUID = prefix => {
   return prefix;
 };
 
-const getSelector = element => {
+const getSelector = (element) => {
   let selector = element.getAttribute('data-bs-target');
 
   if (!selector || selector === '#') {
@@ -46,10 +48,9 @@ const getSelector = element => {
     // `document.querySelector` will rightfully complain it is invalid.
     // See https://github.com/twbs/bootstrap/issues/32273
 
-    if (!hrefAttr || !hrefAttr.includes('#') && !hrefAttr.startsWith('.')) {
+    if (!hrefAttr || (!hrefAttr.includes('#') && !hrefAttr.startsWith('.'))) {
       return null;
     } // Just in case some CMS puts out a full URL with the anchor appended
-
 
     if (hrefAttr.includes('#') && !hrefAttr.startsWith('#')) {
       hrefAttr = `#${hrefAttr.split('#')[1]}`;
@@ -61,7 +62,7 @@ const getSelector = element => {
   return selector;
 };
 
-const getSelectorFromElement = element => {
+const getSelectorFromElement = (element) => {
   const selector = getSelector(element);
 
   if (selector) {
@@ -71,21 +72,17 @@ const getSelectorFromElement = element => {
   return null;
 };
 
-const getElementFromSelector = element => {
+const getElementFromSelector = (element) => {
   const selector = getSelector(element);
   return selector ? document.querySelector(selector) : null;
 };
 
-const getTransitionDurationFromElement = element => {
+const getTransitionDurationFromElement = (element) => {
   if (!element) {
     return 0;
   } // Get transition-duration of the element
 
-
-  let {
-    transitionDuration,
-    transitionDelay
-  } = window.getComputedStyle(element);
+  let { transitionDuration, transitionDelay } = window.getComputedStyle(element);
   const floatTransitionDuration = Number.parseFloat(transitionDuration);
   const floatTransitionDelay = Number.parseFloat(transitionDelay); // Return 0 if element or transition duration is not found
 
@@ -93,17 +90,19 @@ const getTransitionDurationFromElement = element => {
     return 0;
   } // If multiple durations are defined, take the first
 
-
   transitionDuration = transitionDuration.split(',')[0];
   transitionDelay = transitionDelay.split(',')[0];
-  return (Number.parseFloat(transitionDuration) + Number.parseFloat(transitionDelay)) * MILLISECONDS_MULTIPLIER;
+  return (
+    (Number.parseFloat(transitionDuration) + Number.parseFloat(transitionDelay)) *
+    MILLISECONDS_MULTIPLIER
+  );
 };
 
-const triggerTransitionEnd = element => {
+const triggerTransitionEnd = (element) => {
   element.dispatchEvent(new Event(TRANSITION_END));
 };
 
-const isElement = obj => {
+const isElement = (obj) => {
   if (!obj || typeof obj !== 'object') {
     return false;
   }
@@ -115,7 +114,7 @@ const isElement = obj => {
   return typeof obj.nodeType !== 'undefined';
 };
 
-const getElement = obj => {
+const getElement = (obj) => {
   if (isElement(obj)) {
     // it's a jQuery object or a node element
     return obj.jquery ? obj[0] : obj;
@@ -129,18 +128,20 @@ const getElement = obj => {
 };
 
 const typeCheckConfig = (componentName, config, configTypes) => {
-  Object.keys(configTypes).forEach(property => {
+  Object.keys(configTypes).forEach((property) => {
     const expectedTypes = configTypes[property];
     const value = config[property];
     const valueType = value && isElement(value) ? 'element' : toType(value);
 
     if (!new RegExp(expectedTypes).test(valueType)) {
-      throw new TypeError(`${componentName.toUpperCase()}: Option "${property}" provided type "${valueType}" but expected type "${expectedTypes}".`);
+      throw new TypeError(
+        `${componentName.toUpperCase()}: Option "${property}" provided type "${valueType}" but expected type "${expectedTypes}".`,
+      );
     }
   });
 };
 
-const isVisible = element => {
+const isVisible = (element) => {
   if (!isElement(element) || element.getClientRects().length === 0) {
     return false;
   }
@@ -148,7 +149,7 @@ const isVisible = element => {
   return getComputedStyle(element).getPropertyValue('visibility') === 'visible';
 };
 
-const isDisabled = element => {
+const isDisabled = (element) => {
   if (!element || element.nodeType !== Node.ELEMENT_NODE) {
     return true;
   }
@@ -164,11 +165,10 @@ const isDisabled = element => {
   return element.hasAttribute('disabled') && element.getAttribute('disabled') !== 'false';
 };
 
-const findShadowRoot = element => {
+const findShadowRoot = (element) => {
   if (!document.documentElement.attachShadow) {
     return null;
   } // Can find the shadow root otherwise it'll return the document
-
 
   if (typeof element.getRootNode === 'function') {
     const root = element.getRootNode();
@@ -178,7 +178,6 @@ const findShadowRoot = element => {
   if (element instanceof ShadowRoot) {
     return element;
   } // when we don't find a shadow root
-
 
   if (!element.parentNode) {
     return null;
@@ -197,16 +196,13 @@ const noop = () => {};
  * @see https://www.charistheo.io/blog/2021/02/restart-a-css-animation-with-javascript/#restarting-a-css-animation
  */
 
-
-const reflow = element => {
+const reflow = (element) => {
   // eslint-disable-next-line no-unused-expressions
   element.offsetHeight;
 };
 
 const getjQuery = () => {
-  const {
-    jQuery
-  } = window;
+  const { jQuery } = window;
 
   if (jQuery && !document.body.hasAttribute('data-bs-no-jquery')) {
     return jQuery;
@@ -217,12 +213,12 @@ const getjQuery = () => {
 
 const DOMContentLoadedCallbacks = [];
 
-const onDOMContentLoaded = callback => {
+const onDOMContentLoaded = (callback) => {
   if (document.readyState === 'loading') {
     // add listener on the first call when the document is in loading state
     if (!DOMContentLoadedCallbacks.length) {
       document.addEventListener('DOMContentLoaded', () => {
-        DOMContentLoadedCallbacks.forEach(callback => callback());
+        DOMContentLoadedCallbacks.forEach((callback) => callback());
       });
     }
 
@@ -234,7 +230,7 @@ const onDOMContentLoaded = callback => {
 
 const isRTL = () => document.documentElement.dir === 'rtl';
 
-const defineJQueryPlugin = plugin => {
+const defineJQueryPlugin = (plugin) => {
   onDOMContentLoaded(() => {
     const $ = getjQuery();
     /* istanbul ignore if */
@@ -253,7 +249,7 @@ const defineJQueryPlugin = plugin => {
   });
 };
 
-const execute = callback => {
+const execute = (callback) => {
   if (typeof callback === 'function') {
     callback();
   }
@@ -269,9 +265,7 @@ const executeAfterTransition = (callback, transitionElement, waitForTransition =
   const emulatedDuration = getTransitionDurationFromElement(transitionElement) + durationPadding;
   let called = false;
 
-  const handler = ({
-    target
-  }) => {
+  const handler = ({ target }) => {
     if (target !== transitionElement) {
       return;
     }
@@ -297,7 +291,6 @@ const executeAfterTransition = (callback, transitionElement, waitForTransition =
  * @param isCycleAllowed
  * @return {Element|elem} The proper element
  */
-
 
 const getNextActiveElement = (list, activeElement, shouldGetNext, isCycleAllowed) => {
   let index = list.indexOf(activeElement); // if the element does not exist in the list return an element depending on the direction and if cycle is allowed
@@ -336,10 +329,57 @@ const eventRegistry = {}; // Events storage
 let uidEvent = 1;
 const customEvents = {
   mouseenter: 'mouseover',
-  mouseleave: 'mouseout'
+  mouseleave: 'mouseout',
 };
 const customEventsRegex = /^(mouseenter|mouseleave)/i;
-const nativeEvents = new Set(['click', 'dblclick', 'mouseup', 'mousedown', 'contextmenu', 'mousewheel', 'DOMMouseScroll', 'mouseover', 'mouseout', 'mousemove', 'selectstart', 'selectend', 'keydown', 'keypress', 'keyup', 'orientationchange', 'touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel', 'gesturestart', 'gesturechange', 'gestureend', 'focus', 'blur', 'change', 'reset', 'select', 'submit', 'focusin', 'focusout', 'load', 'unload', 'beforeunload', 'resize', 'move', 'DOMContentLoaded', 'readystatechange', 'error', 'abort', 'scroll']);
+const nativeEvents = new Set([
+  'click',
+  'dblclick',
+  'mouseup',
+  'mousedown',
+  'contextmenu',
+  'mousewheel',
+  'DOMMouseScroll',
+  'mouseover',
+  'mouseout',
+  'mousemove',
+  'selectstart',
+  'selectend',
+  'keydown',
+  'keypress',
+  'keyup',
+  'orientationchange',
+  'touchstart',
+  'touchmove',
+  'touchend',
+  'touchcancel',
+  'pointerdown',
+  'pointermove',
+  'pointerup',
+  'pointerleave',
+  'pointercancel',
+  'gesturestart',
+  'gesturechange',
+  'gestureend',
+  'focus',
+  'blur',
+  'change',
+  'reset',
+  'select',
+  'submit',
+  'focusin',
+  'focusout',
+  'load',
+  'unload',
+  'beforeunload',
+  'resize',
+  'move',
+  'DOMContentLoaded',
+  'readystatechange',
+  'error',
+  'abort',
+  'scroll',
+]);
 /**
  * ------------------------------------------------------------------------
  * Private methods
@@ -347,7 +387,7 @@ const nativeEvents = new Set(['click', 'dblclick', 'mouseup', 'mousedown', 'cont
  */
 
 function getUidEvent(element, uid) {
-  return uid && `${uid}::${uidEvent++}` || element.uidEvent || uidEvent++;
+  return (uid && `${uid}::${uidEvent++}`) || element.uidEvent || uidEvent++;
 }
 
 function getEvent(element) {
@@ -373,10 +413,8 @@ function bootstrapDelegationHandler(element, selector, fn) {
   return function handler(event) {
     const domElements = element.querySelectorAll(selector);
 
-    for (let {
-      target
-    } = event; target && target !== this; target = target.parentNode) {
-      for (let i = domElements.length; i--;) {
+    for (let { target } = event; target && target !== this; target = target.parentNode) {
+      for (let i = domElements.length; i--; ) {
         if (domElements[i] === target) {
           event.delegateTarget = target;
 
@@ -389,7 +427,6 @@ function bootstrapDelegationHandler(element, selector, fn) {
         }
       }
     } // To please ESLint
-
 
     return null;
   };
@@ -433,11 +470,14 @@ function addHandler(element, originalTypeEvent, handler, delegationFn, oneOff) {
   } // in case of mouseenter or mouseleave wrap the handler within a function that checks for its DOM position
   // this prevents the handler from being dispatched the same way as mouseover or mouseout does
 
-
   if (customEventsRegex.test(originalTypeEvent)) {
-    const wrapFn = fn => {
+    const wrapFn = (fn) => {
       return function (event) {
-        if (!event.relatedTarget || event.relatedTarget !== event.delegateTarget && !event.delegateTarget.contains(event.relatedTarget)) {
+        if (
+          !event.relatedTarget ||
+          (event.relatedTarget !== event.delegateTarget &&
+            !event.delegateTarget.contains(event.relatedTarget))
+        ) {
           return fn.call(this, event);
         }
       };
@@ -450,7 +490,11 @@ function addHandler(element, originalTypeEvent, handler, delegationFn, oneOff) {
     }
   }
 
-  const [delegation, originalHandler, typeEvent] = normalizeParams(originalTypeEvent, handler, delegationFn);
+  const [delegation, originalHandler, typeEvent] = normalizeParams(
+    originalTypeEvent,
+    handler,
+    delegationFn,
+  );
   const events = getEvent(element);
   const handlers = events[typeEvent] || (events[typeEvent] = {});
   const previousFn = findHandler(handlers, originalHandler, delegation ? handler : null);
@@ -461,7 +505,9 @@ function addHandler(element, originalTypeEvent, handler, delegationFn, oneOff) {
   }
 
   const uid = getUidEvent(originalHandler, originalTypeEvent.replace(namespaceRegex, ''));
-  const fn = delegation ? bootstrapDelegationHandler(element, handler, delegationFn) : bootstrapHandler(element, handler);
+  const fn = delegation
+    ? bootstrapDelegationHandler(element, handler, delegationFn)
+    : bootstrapHandler(element, handler);
   fn.delegationSelector = delegation ? handler : null;
   fn.originalHandler = originalHandler;
   fn.oneOff = oneOff;
@@ -483,7 +529,7 @@ function removeHandler(element, events, typeEvent, handler, delegationSelector) 
 
 function removeNamespacedHandlers(element, events, typeEvent, namespace) {
   const storeElementEvent = events[typeEvent] || {};
-  Object.keys(storeElementEvent).forEach(handlerKey => {
+  Object.keys(storeElementEvent).forEach((handlerKey) => {
     if (handlerKey.includes(namespace)) {
       const event = storeElementEvent[handlerKey];
       removeHandler(element, events, typeEvent, event.originalHandler, event.delegationSelector);
@@ -511,7 +557,11 @@ const EventHandler = {
       return;
     }
 
-    const [delegation, originalHandler, typeEvent] = normalizeParams(originalTypeEvent, handler, delegationFn);
+    const [delegation, originalHandler, typeEvent] = normalizeParams(
+      originalTypeEvent,
+      handler,
+      delegationFn,
+    );
     const inNamespace = typeEvent !== originalTypeEvent;
     const events = getEvent(element);
     const isNamespace = originalTypeEvent.startsWith('.');
@@ -527,13 +577,13 @@ const EventHandler = {
     }
 
     if (isNamespace) {
-      Object.keys(events).forEach(elementEvent => {
+      Object.keys(events).forEach((elementEvent) => {
         removeNamespacedHandlers(element, events, elementEvent, originalTypeEvent.slice(1));
       });
     }
 
     const storeElementEvent = events[typeEvent] || {};
-    Object.keys(storeElementEvent).forEach(keyHandlers => {
+    Object.keys(storeElementEvent).forEach((keyHandlers) => {
       const handlerKey = keyHandlers.replace(stripUidRegex, '');
 
       if (!inNamespace || originalTypeEvent.includes(handlerKey)) {
@@ -572,18 +622,16 @@ const EventHandler = {
     } else {
       evt = new CustomEvent(event, {
         bubbles,
-        cancelable: true
+        cancelable: true,
       });
     } // merge custom information in our event
 
-
     if (typeof args !== 'undefined') {
-      Object.keys(args).forEach(key => {
+      Object.keys(args).forEach((key) => {
         Object.defineProperty(evt, key, {
           get() {
             return args[key];
-          }
-
+          },
         });
       });
     }
@@ -601,8 +649,7 @@ const EventHandler = {
     }
 
     return evt;
-  }
-
+  },
 };
 
 /**
@@ -629,7 +676,9 @@ var Data = {
 
     if (!instanceMap.has(key) && instanceMap.size !== 0) {
       // eslint-disable-next-line no-console
-      console.error(`Bootstrap doesn't allow more than one instance per element. Bound instance: ${Array.from(instanceMap.keys())[0]}.`);
+      console.error(
+        `Bootstrap doesn't allow more than one instance per element. Bound instance: ${Array.from(instanceMap.keys())[0]}.`,
+      );
       return;
     }
 
@@ -655,8 +704,7 @@ var Data = {
     if (instanceMap.size === 0) {
       elementMap.delete(element);
     }
-  }
-
+  },
 };
 
 /**
@@ -688,7 +736,7 @@ class BaseComponent {
   dispose() {
     Data.remove(this._element, this.constructor.DATA_KEY);
     EventHandler.off(this._element, this.constructor.EVENT_KEY);
-    Object.getOwnPropertyNames(this).forEach(propertyName => {
+    Object.getOwnPropertyNames(this).forEach((propertyName) => {
       this[propertyName] = null;
     });
   }
@@ -698,13 +746,14 @@ class BaseComponent {
   }
   /** Static */
 
-
   static getInstance(element) {
     return Data.get(getElement(element), this.DATA_KEY);
   }
 
   static getOrCreateInstance(element, config = {}) {
-    return this.getInstance(element) || new this(element, typeof config === 'object' ? config : null);
+    return (
+      this.getInstance(element) || new this(element, typeof config === 'object' ? config : null)
+    );
   }
 
   static get VERSION() {
@@ -722,7 +771,6 @@ class BaseComponent {
   static get EVENT_KEY() {
     return `.${this.DATA_KEY}`;
   }
-
 }
 
 /**
@@ -782,7 +830,6 @@ class Alert extends BaseComponent {
     return NAME$d;
   } // Public
 
-
   close() {
     const closeEvent = EventHandler.trigger(this._element, EVENT_CLOSE);
 
@@ -797,14 +844,12 @@ class Alert extends BaseComponent {
     this._queueCallback(() => this._destroyElement(), this._element, isAnimated);
   } // Private
 
-
   _destroyElement() {
     this._element.remove();
 
     EventHandler.trigger(this._element, EVENT_CLOSED);
     this.dispose();
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -821,14 +866,12 @@ class Alert extends BaseComponent {
       data[config](this);
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
  * Data Api implementation
  * ------------------------------------------------------------------------
  */
-
 
 enableDismissTrigger(Alert, 'close');
 /**
@@ -871,12 +914,10 @@ class Button extends BaseComponent {
     return NAME$c;
   } // Public
 
-
   toggle() {
     // Toggle class and sync the `aria-pressed` attribute with the return value of the `.toggle()` method
     this._element.setAttribute('aria-pressed', this._element.classList.toggle(CLASS_NAME_ACTIVE$3));
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -887,7 +928,6 @@ class Button extends BaseComponent {
       }
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -895,8 +935,7 @@ class Button extends BaseComponent {
  * ------------------------------------------------------------------------
  */
 
-
-EventHandler.on(document, EVENT_CLICK_DATA_API$6, SELECTOR_DATA_TOGGLE$5, event => {
+EventHandler.on(document, EVENT_CLICK_DATA_API$6, SELECTOR_DATA_TOGGLE$5, (event) => {
   event.preventDefault();
   const button = event.target.closest(SELECTOR_DATA_TOGGLE$5);
   const data = Button.getOrCreateInstance(button);
@@ -938,7 +977,7 @@ function normalizeData(val) {
 }
 
 function normalizeDataKey(key) {
-  return key.replace(/[A-Z]/g, chr => `-${chr.toLowerCase()}`);
+  return key.replace(/[A-Z]/g, (chr) => `-${chr.toLowerCase()}`);
 }
 
 const Manipulator = {
@@ -956,11 +995,13 @@ const Manipulator = {
     }
 
     const attributes = {};
-    Object.keys(element.dataset).filter(key => key.startsWith('bs')).forEach(key => {
-      let pureKey = key.replace(/^bs/, '');
-      pureKey = pureKey.charAt(0).toLowerCase() + pureKey.slice(1, pureKey.length);
-      attributes[pureKey] = normalizeData(element.dataset[key]);
-    });
+    Object.keys(element.dataset)
+      .filter((key) => key.startsWith('bs'))
+      .forEach((key) => {
+        let pureKey = key.replace(/^bs/, '');
+        pureKey = pureKey.charAt(0).toLowerCase() + pureKey.slice(1, pureKey.length);
+        attributes[pureKey] = normalizeData(element.dataset[key]);
+      });
     return attributes;
   },
 
@@ -972,17 +1013,16 @@ const Manipulator = {
     const rect = element.getBoundingClientRect();
     return {
       top: rect.top + window.pageYOffset,
-      left: rect.left + window.pageXOffset
+      left: rect.left + window.pageXOffset,
     };
   },
 
   position(element) {
     return {
       top: element.offsetTop,
-      left: element.offsetLeft
+      left: element.offsetLeft,
     };
-  }
-
+  },
 };
 
 /**
@@ -1002,7 +1042,7 @@ const SelectorEngine = {
   },
 
   children(element, selector) {
-    return [].concat(...element.children).filter(child => child.matches(selector));
+    return [].concat(...element.children).filter((child) => child.matches(selector));
   },
 
   parents(element, selector) {
@@ -1049,10 +1089,20 @@ const SelectorEngine = {
   },
 
   focusableChildren(element) {
-    const focusables = ['a', 'button', 'input', 'textarea', 'select', 'details', '[tabindex]', '[contenteditable="true"]'].map(selector => `${selector}:not([tabindex^="-"])`).join(', ');
-    return this.find(focusables, element).filter(el => !isDisabled(el) && isVisible(el));
-  }
-
+    const focusables = [
+      'a',
+      'button',
+      'input',
+      'textarea',
+      'select',
+      'details',
+      '[tabindex]',
+      '[contenteditable="true"]',
+    ]
+      .map((selector) => `${selector}:not([tabindex^="-"])`)
+      .join(', ');
+    return this.find(focusables, element).filter((el) => !isDisabled(el) && isVisible(el));
+  },
 };
 
 /**
@@ -1082,7 +1132,7 @@ const Default$a = {
   slide: false,
   pause: 'hover',
   wrap: true,
-  touch: true
+  touch: true,
 };
 const DefaultType$a = {
   interval: '(number|boolean)',
@@ -1090,7 +1140,7 @@ const DefaultType$a = {
   slide: '(boolean|string)',
   pause: '(string|boolean)',
   wrap: 'boolean',
-  touch: 'boolean'
+  touch: 'boolean',
 };
 const ORDER_NEXT = 'next';
 const ORDER_PREV = 'prev';
@@ -1098,7 +1148,7 @@ const DIRECTION_LEFT = 'left';
 const DIRECTION_RIGHT = 'right';
 const KEY_TO_DIRECTION = {
   [ARROW_LEFT_KEY]: DIRECTION_RIGHT,
-  [ARROW_RIGHT_KEY]: DIRECTION_LEFT
+  [ARROW_RIGHT_KEY]: DIRECTION_LEFT,
 };
 const EVENT_SLIDE = `slide${EVENT_KEY$a}`;
 const EVENT_SLID = `slid${EVENT_KEY$a}`;
@@ -1151,12 +1201,12 @@ class Carousel extends BaseComponent {
     this.touchDeltaX = 0;
     this._config = this._getConfig(config);
     this._indicatorsElement = SelectorEngine.findOne(SELECTOR_INDICATORS, this._element);
-    this._touchSupported = 'ontouchstart' in document.documentElement || navigator.maxTouchPoints > 0;
+    this._touchSupported =
+      'ontouchstart' in document.documentElement || navigator.maxTouchPoints > 0;
     this._pointerEvent = Boolean(window.PointerEvent);
 
     this._addEventListeners();
   } // Getters
-
 
   static get Default() {
     return Default$a;
@@ -1165,7 +1215,6 @@ class Carousel extends BaseComponent {
   static get NAME() {
     return NAME$b;
   } // Public
-
 
   next() {
     this._slide(ORDER_NEXT);
@@ -1210,7 +1259,10 @@ class Carousel extends BaseComponent {
     if (this._config && this._config.interval && !this._isPaused) {
       this._updateInterval();
 
-      this._interval = setInterval((document.visibilityState ? this.nextWhenVisible : this.next).bind(this), this._config.interval);
+      this._interval = setInterval(
+        (document.visibilityState ? this.nextWhenVisible : this.next).bind(this),
+        this._config.interval,
+      );
     }
   }
 
@@ -1239,11 +1291,11 @@ class Carousel extends BaseComponent {
     this._slide(order, this._items[index]);
   } // Private
 
-
   _getConfig(config) {
-    config = { ...Default$a,
+    config = {
+      ...Default$a,
       ...Manipulator.getDataAttributes(this._element),
-      ...(typeof config === 'object' ? config : {})
+      ...(typeof config === 'object' ? config : {}),
     };
     typeCheckConfig(NAME$b, config, DefaultType$a);
     return config;
@@ -1268,12 +1320,12 @@ class Carousel extends BaseComponent {
 
   _addEventListeners() {
     if (this._config.keyboard) {
-      EventHandler.on(this._element, EVENT_KEYDOWN, event => this._keydown(event));
+      EventHandler.on(this._element, EVENT_KEYDOWN, (event) => this._keydown(event));
     }
 
     if (this._config.pause === 'hover') {
-      EventHandler.on(this._element, EVENT_MOUSEENTER, event => this.pause(event));
-      EventHandler.on(this._element, EVENT_MOUSELEAVE, event => this.cycle(event));
+      EventHandler.on(this._element, EVENT_MOUSEENTER, (event) => this.pause(event));
+      EventHandler.on(this._element, EVENT_MOUSELEAVE, (event) => this.cycle(event));
     }
 
     if (this._config.touch && this._touchSupported) {
@@ -1282,21 +1334,28 @@ class Carousel extends BaseComponent {
   }
 
   _addTouchEventListeners() {
-    const start = event => {
-      if (this._pointerEvent && (event.pointerType === POINTER_TYPE_PEN || event.pointerType === POINTER_TYPE_TOUCH)) {
+    const start = (event) => {
+      if (
+        this._pointerEvent &&
+        (event.pointerType === POINTER_TYPE_PEN || event.pointerType === POINTER_TYPE_TOUCH)
+      ) {
         this.touchStartX = event.clientX;
       } else if (!this._pointerEvent) {
         this.touchStartX = event.touches[0].clientX;
       }
     };
 
-    const move = event => {
+    const move = (event) => {
       // ensure swiping with one touch and not pinching
-      this.touchDeltaX = event.touches && event.touches.length > 1 ? 0 : event.touches[0].clientX - this.touchStartX;
+      this.touchDeltaX =
+        event.touches && event.touches.length > 1 ? 0 : event.touches[0].clientX - this.touchStartX;
     };
 
-    const end = event => {
-      if (this._pointerEvent && (event.pointerType === POINTER_TYPE_PEN || event.pointerType === POINTER_TYPE_TOUCH)) {
+    const end = (event) => {
+      if (
+        this._pointerEvent &&
+        (event.pointerType === POINTER_TYPE_PEN || event.pointerType === POINTER_TYPE_TOUCH)
+      ) {
         this.touchDeltaX = event.clientX - this.touchStartX;
       }
 
@@ -1316,23 +1375,26 @@ class Carousel extends BaseComponent {
           clearTimeout(this.touchTimeout);
         }
 
-        this.touchTimeout = setTimeout(event => this.cycle(event), TOUCHEVENT_COMPAT_WAIT + this._config.interval);
+        this.touchTimeout = setTimeout(
+          (event) => this.cycle(event),
+          TOUCHEVENT_COMPAT_WAIT + this._config.interval,
+        );
       }
     };
 
-    SelectorEngine.find(SELECTOR_ITEM_IMG, this._element).forEach(itemImg => {
-      EventHandler.on(itemImg, EVENT_DRAG_START, e => e.preventDefault());
+    SelectorEngine.find(SELECTOR_ITEM_IMG, this._element).forEach((itemImg) => {
+      EventHandler.on(itemImg, EVENT_DRAG_START, (e) => e.preventDefault());
     });
 
     if (this._pointerEvent) {
-      EventHandler.on(this._element, EVENT_POINTERDOWN, event => start(event));
-      EventHandler.on(this._element, EVENT_POINTERUP, event => end(event));
+      EventHandler.on(this._element, EVENT_POINTERDOWN, (event) => start(event));
+      EventHandler.on(this._element, EVENT_POINTERUP, (event) => end(event));
 
       this._element.classList.add(CLASS_NAME_POINTER_EVENT);
     } else {
-      EventHandler.on(this._element, EVENT_TOUCHSTART, event => start(event));
-      EventHandler.on(this._element, EVENT_TOUCHMOVE, event => move(event));
-      EventHandler.on(this._element, EVENT_TOUCHEND, event => end(event));
+      EventHandler.on(this._element, EVENT_TOUCHSTART, (event) => start(event));
+      EventHandler.on(this._element, EVENT_TOUCHMOVE, (event) => move(event));
+      EventHandler.on(this._element, EVENT_TOUCHEND, (event) => end(event));
     }
   }
 
@@ -1351,7 +1413,8 @@ class Carousel extends BaseComponent {
   }
 
   _getItemIndex(element) {
-    this._items = element && element.parentNode ? SelectorEngine.find(SELECTOR_ITEM, element.parentNode) : [];
+    this._items =
+      element && element.parentNode ? SelectorEngine.find(SELECTOR_ITEM, element.parentNode) : [];
     return this._items.indexOf(element);
   }
 
@@ -1363,13 +1426,15 @@ class Carousel extends BaseComponent {
   _triggerSlideEvent(relatedTarget, eventDirectionName) {
     const targetIndex = this._getItemIndex(relatedTarget);
 
-    const fromIndex = this._getItemIndex(SelectorEngine.findOne(SELECTOR_ACTIVE_ITEM, this._element));
+    const fromIndex = this._getItemIndex(
+      SelectorEngine.findOne(SELECTOR_ACTIVE_ITEM, this._element),
+    );
 
     return EventHandler.trigger(this._element, EVENT_SLIDE, {
       relatedTarget,
       direction: eventDirectionName,
       from: fromIndex,
-      to: targetIndex
+      to: targetIndex,
     });
   }
 
@@ -1381,7 +1446,10 @@ class Carousel extends BaseComponent {
       const indicators = SelectorEngine.find(SELECTOR_INDICATOR, this._indicatorsElement);
 
       for (let i = 0; i < indicators.length; i++) {
-        if (Number.parseInt(indicators[i].getAttribute('data-bs-slide-to'), 10) === this._getItemIndex(element)) {
+        if (
+          Number.parseInt(indicators[i].getAttribute('data-bs-slide-to'), 10) ===
+          this._getItemIndex(element)
+        ) {
           indicators[i].classList.add(CLASS_NAME_ACTIVE$2);
           indicators[i].setAttribute('aria-current', 'true');
           break;
@@ -1391,7 +1459,8 @@ class Carousel extends BaseComponent {
   }
 
   _updateInterval() {
-    const element = this._activeElement || SelectorEngine.findOne(SELECTOR_ACTIVE_ITEM, this._element);
+    const element =
+      this._activeElement || SelectorEngine.findOne(SELECTOR_ACTIVE_ITEM, this._element);
 
     if (!element) {
       return;
@@ -1460,7 +1529,7 @@ class Carousel extends BaseComponent {
         relatedTarget: nextElement,
         direction: eventDirectionName,
         from: activeElementIndex,
-        to: nextElementIndex
+        to: nextElementIndex,
       });
     };
 
@@ -1515,17 +1584,12 @@ class Carousel extends BaseComponent {
     return order === ORDER_PREV ? DIRECTION_RIGHT : DIRECTION_LEFT;
   } // Static
 
-
   static carouselInterface(element, config) {
     const data = Carousel.getOrCreateInstance(element, config);
-    let {
-      _config
-    } = data;
+    let { _config } = data;
 
     if (typeof config === 'object') {
-      _config = { ..._config,
-        ...config
-      };
+      _config = { ..._config, ...config };
     }
 
     const action = typeof config === 'string' ? config : _config.slide;
@@ -1557,8 +1621,9 @@ class Carousel extends BaseComponent {
       return;
     }
 
-    const config = { ...Manipulator.getDataAttributes(target),
-      ...Manipulator.getDataAttributes(this)
+    const config = {
+      ...Manipulator.getDataAttributes(target),
+      ...Manipulator.getDataAttributes(this),
     };
     const slideIndex = this.getAttribute('data-bs-slide-to');
 
@@ -1574,7 +1639,6 @@ class Carousel extends BaseComponent {
 
     event.preventDefault();
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -1582,8 +1646,12 @@ class Carousel extends BaseComponent {
  * ------------------------------------------------------------------------
  */
 
-
-EventHandler.on(document, EVENT_CLICK_DATA_API$5, SELECTOR_DATA_SLIDE, Carousel.dataApiClickHandler);
+EventHandler.on(
+  document,
+  EVENT_CLICK_DATA_API$5,
+  SELECTOR_DATA_SLIDE,
+  Carousel.dataApiClickHandler,
+);
 EventHandler.on(window, EVENT_LOAD_DATA_API$2, () => {
   const carousels = SelectorEngine.find(SELECTOR_DATA_RIDE);
 
@@ -1618,11 +1686,11 @@ const EVENT_KEY$9 = `.${DATA_KEY$9}`;
 const DATA_API_KEY$5 = '.data-api';
 const Default$9 = {
   toggle: true,
-  parent: null
+  parent: null,
 };
 const DefaultType$9 = {
   toggle: 'boolean',
-  parent: '(null|element)'
+  parent: '(null|element)',
 };
 const EVENT_SHOW$5 = `show${EVENT_KEY$9}`;
 const EVENT_SHOWN$5 = `shown${EVENT_KEY$9}`;
@@ -1655,7 +1723,9 @@ class Collapse extends BaseComponent {
     for (let i = 0, len = toggleList.length; i < len; i++) {
       const elem = toggleList[i];
       const selector = getSelectorFromElement(elem);
-      const filterElement = SelectorEngine.find(selector).filter(foundElem => foundElem === this._element);
+      const filterElement = SelectorEngine.find(selector).filter(
+        (foundElem) => foundElem === this._element,
+      );
 
       if (selector !== null && filterElement.length) {
         this._selector = selector;
@@ -1675,7 +1745,6 @@ class Collapse extends BaseComponent {
     }
   } // Getters
 
-
   static get Default() {
     return Default$9;
   }
@@ -1683,7 +1752,6 @@ class Collapse extends BaseComponent {
   static get NAME() {
     return NAME$a;
   } // Public
-
 
   toggle() {
     if (this._isShown()) {
@@ -1702,14 +1770,19 @@ class Collapse extends BaseComponent {
     let activesData;
 
     if (this._config.parent) {
-      const children = SelectorEngine.find(`.${CLASS_NAME_COLLAPSE} .${CLASS_NAME_COLLAPSE}`, this._config.parent);
-      actives = SelectorEngine.find(SELECTOR_ACTIVES, this._config.parent).filter(elem => !children.includes(elem)); // remove children if greater depth
+      const children = SelectorEngine.find(
+        `.${CLASS_NAME_COLLAPSE} .${CLASS_NAME_COLLAPSE}`,
+        this._config.parent,
+      );
+      actives = SelectorEngine.find(SELECTOR_ACTIVES, this._config.parent).filter(
+        (elem) => !children.includes(elem),
+      ); // remove children if greater depth
     }
 
     const container = SelectorEngine.findOne(this._selector);
 
     if (actives.length) {
-      const tempActiveData = actives.find(elem => container !== elem);
+      const tempActiveData = actives.find((elem) => container !== elem);
       activesData = tempActiveData ? Collapse.getInstance(tempActiveData) : null;
 
       if (activesData && activesData._isTransitioning) {
@@ -1723,10 +1796,10 @@ class Collapse extends BaseComponent {
       return;
     }
 
-    actives.forEach(elemActive => {
+    actives.forEach((elemActive) => {
       if (container !== elemActive) {
         Collapse.getOrCreateInstance(elemActive, {
-          toggle: false
+          toggle: false,
         }).hide();
       }
 
@@ -1818,12 +1891,8 @@ class Collapse extends BaseComponent {
     return element.classList.contains(CLASS_NAME_SHOW$7);
   } // Private
 
-
   _getConfig(config) {
-    config = { ...Default$9,
-      ...Manipulator.getDataAttributes(this._element),
-      ...config
-    };
+    config = { ...Default$9, ...Manipulator.getDataAttributes(this._element), ...config };
     config.toggle = Boolean(config.toggle); // Coerce string values
 
     config.parent = getElement(config.parent);
@@ -1840,14 +1909,19 @@ class Collapse extends BaseComponent {
       return;
     }
 
-    const children = SelectorEngine.find(`.${CLASS_NAME_COLLAPSE} .${CLASS_NAME_COLLAPSE}`, this._config.parent);
-    SelectorEngine.find(SELECTOR_DATA_TOGGLE$4, this._config.parent).filter(elem => !children.includes(elem)).forEach(element => {
-      const selected = getElementFromSelector(element);
+    const children = SelectorEngine.find(
+      `.${CLASS_NAME_COLLAPSE} .${CLASS_NAME_COLLAPSE}`,
+      this._config.parent,
+    );
+    SelectorEngine.find(SELECTOR_DATA_TOGGLE$4, this._config.parent)
+      .filter((elem) => !children.includes(elem))
+      .forEach((element) => {
+        const selected = getElementFromSelector(element);
 
-      if (selected) {
-        this._addAriaAndCollapsedClass([element], this._isShown(selected));
-      }
-    });
+        if (selected) {
+          this._addAriaAndCollapsedClass([element], this._isShown(selected));
+        }
+      });
   }
 
   _addAriaAndCollapsedClass(triggerArray, isOpen) {
@@ -1855,7 +1929,7 @@ class Collapse extends BaseComponent {
       return;
     }
 
-    triggerArray.forEach(elem => {
+    triggerArray.forEach((elem) => {
       if (isOpen) {
         elem.classList.remove(CLASS_NAME_COLLAPSED);
       } else {
@@ -1865,7 +1939,6 @@ class Collapse extends BaseComponent {
       elem.setAttribute('aria-expanded', isOpen);
     });
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -1886,7 +1959,6 @@ class Collapse extends BaseComponent {
       }
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -1894,18 +1966,20 @@ class Collapse extends BaseComponent {
  * ------------------------------------------------------------------------
  */
 
-
 EventHandler.on(document, EVENT_CLICK_DATA_API$4, SELECTOR_DATA_TOGGLE$4, function (event) {
   // preventDefault only for <a> elements (which change the URL) not inside the collapsible element
-  if (event.target.tagName === 'A' || event.delegateTarget && event.delegateTarget.tagName === 'A') {
+  if (
+    event.target.tagName === 'A' ||
+    (event.delegateTarget && event.delegateTarget.tagName === 'A')
+  ) {
     event.preventDefault();
   }
 
   const selector = getSelectorFromElement(this);
   const selectorElements = SelectorEngine.find(selector);
-  selectorElements.forEach(element => {
+  selectorElements.forEach((element) => {
     Collapse.getOrCreateInstance(element, {
-      toggle: false
+      toggle: false,
     }).toggle();
   });
 });
@@ -1970,7 +2044,7 @@ const Default$8 = {
   reference: 'toggle',
   display: 'dynamic',
   popperConfig: null,
-  autoClose: true
+  autoClose: true,
 };
 const DefaultType$8 = {
   offset: '(array|string|function)',
@@ -1978,7 +2052,7 @@ const DefaultType$8 = {
   reference: '(string|element|object)',
   display: 'string',
   popperConfig: '(null|object|function)',
-  autoClose: '(boolean|string)'
+  autoClose: '(boolean|string)',
 };
 /**
  * ------------------------------------------------------------------------
@@ -1995,7 +2069,6 @@ class Dropdown extends BaseComponent {
     this._inNavbar = this._detectNavbar();
   } // Getters
 
-
   static get Default() {
     return Default$8;
   }
@@ -2008,7 +2081,6 @@ class Dropdown extends BaseComponent {
     return NAME$9;
   } // Public
 
-
   toggle() {
     return this._isShown() ? this.hide() : this.show();
   }
@@ -2019,7 +2091,7 @@ class Dropdown extends BaseComponent {
     }
 
     const relatedTarget = {
-      relatedTarget: this._element
+      relatedTarget: this._element,
     };
     const showEvent = EventHandler.trigger(this._element, EVENT_SHOW$4, relatedTarget);
 
@@ -2038,9 +2110,10 @@ class Dropdown extends BaseComponent {
     // only needed because of broken event delegation on iOS
     // https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html
 
-
     if ('ontouchstart' in document.documentElement && !parent.closest(SELECTOR_NAVBAR_NAV)) {
-      [].concat(...document.body.children).forEach(elem => EventHandler.on(elem, 'mouseover', noop));
+      []
+        .concat(...document.body.children)
+        .forEach((elem) => EventHandler.on(elem, 'mouseover', noop));
     }
 
     this._element.focus();
@@ -2060,7 +2133,7 @@ class Dropdown extends BaseComponent {
     }
 
     const relatedTarget = {
-      relatedTarget: this._element
+      relatedTarget: this._element,
     };
 
     this._completeHide(relatedTarget);
@@ -2082,7 +2155,6 @@ class Dropdown extends BaseComponent {
     }
   } // Private
 
-
   _completeHide(relatedTarget) {
     const hideEvent = EventHandler.trigger(this._element, EVENT_HIDE$4, relatedTarget);
 
@@ -2091,9 +2163,10 @@ class Dropdown extends BaseComponent {
     } // If this is a touch-enabled device we remove the extra
     // empty mouseover listeners we added for iOS support
 
-
     if ('ontouchstart' in document.documentElement) {
-      [].concat(...document.body.children).forEach(elem => EventHandler.off(elem, 'mouseover', noop));
+      []
+        .concat(...document.body.children)
+        .forEach((elem) => EventHandler.off(elem, 'mouseover', noop));
     }
 
     if (this._popper) {
@@ -2111,15 +2184,22 @@ class Dropdown extends BaseComponent {
   }
 
   _getConfig(config) {
-    config = { ...this.constructor.Default,
+    config = {
+      ...this.constructor.Default,
       ...Manipulator.getDataAttributes(this._element),
-      ...config
+      ...config,
     };
     typeCheckConfig(NAME$9, config, this.constructor.DefaultType);
 
-    if (typeof config.reference === 'object' && !isElement(config.reference) && typeof config.reference.getBoundingClientRect !== 'function') {
+    if (
+      typeof config.reference === 'object' &&
+      !isElement(config.reference) &&
+      typeof config.reference.getBoundingClientRect !== 'function'
+    ) {
       // Popper virtual elements require a getBoundingClientRect method
-      throw new TypeError(`${NAME$9.toUpperCase()}: Option "reference" provided type "object" without a required "getBoundingClientRect" method.`);
+      throw new TypeError(
+        `${NAME$9.toUpperCase()}: Option "reference" provided type "object" without a required "getBoundingClientRect" method.`,
+      );
     }
 
     return config;
@@ -2127,7 +2207,7 @@ class Dropdown extends BaseComponent {
 
   _createPopper(parent) {
     if (typeof Popper === 'undefined') {
-      throw new TypeError('Bootstrap\'s dropdowns require Popper (https://popper.js.org)');
+      throw new TypeError("Bootstrap's dropdowns require Popper (https://popper.js.org)");
     }
 
     let referenceElement = this._element;
@@ -2142,7 +2222,9 @@ class Dropdown extends BaseComponent {
 
     const popperConfig = this._getPopperConfig();
 
-    const isDisplayStatic = popperConfig.modifiers.find(modifier => modifier.name === 'applyStyles' && modifier.enabled === false);
+    const isDisplayStatic = popperConfig.modifiers.find(
+      (modifier) => modifier.name === 'applyStyles' && modifier.enabled === false,
+    );
     this._popper = Popper.createPopper(referenceElement, this._menu, popperConfig);
 
     if (isDisplayStatic) {
@@ -2169,7 +2251,6 @@ class Dropdown extends BaseComponent {
       return PLACEMENT_LEFT;
     } // We need to trim the value because custom properties can also include spaces
 
-
     const isEnd = getComputedStyle(this._menu).getPropertyValue('--bs-position').trim() === 'end';
 
     if (parentDropdown.classList.contains(CLASS_NAME_DROPUP)) {
@@ -2184,16 +2265,14 @@ class Dropdown extends BaseComponent {
   }
 
   _getOffset() {
-    const {
-      offset
-    } = this._config;
+    const { offset } = this._config;
 
     if (typeof offset === 'string') {
-      return offset.split(',').map(val => Number.parseInt(val, 10));
+      return offset.split(',').map((val) => Number.parseInt(val, 10));
     }
 
     if (typeof offset === 'function') {
-      return popperData => offset(popperData, this._element);
+      return (popperData) => offset(popperData, this._element);
     }
 
     return offset;
@@ -2202,35 +2281,40 @@ class Dropdown extends BaseComponent {
   _getPopperConfig() {
     const defaultBsPopperConfig = {
       placement: this._getPlacement(),
-      modifiers: [{
-        name: 'preventOverflow',
-        options: {
-          boundary: this._config.boundary
-        }
-      }, {
-        name: 'offset',
-        options: {
-          offset: this._getOffset()
-        }
-      }]
+      modifiers: [
+        {
+          name: 'preventOverflow',
+          options: {
+            boundary: this._config.boundary,
+          },
+        },
+        {
+          name: 'offset',
+          options: {
+            offset: this._getOffset(),
+          },
+        },
+      ],
     }; // Disable Popper if we have a static display
 
     if (this._config.display === 'static') {
-      defaultBsPopperConfig.modifiers = [{
-        name: 'applyStyles',
-        enabled: false
-      }];
+      defaultBsPopperConfig.modifiers = [
+        {
+          name: 'applyStyles',
+          enabled: false,
+        },
+      ];
     }
 
-    return { ...defaultBsPopperConfig,
-      ...(typeof this._config.popperConfig === 'function' ? this._config.popperConfig(defaultBsPopperConfig) : this._config.popperConfig)
+    return {
+      ...defaultBsPopperConfig,
+      ...(typeof this._config.popperConfig === 'function'
+        ? this._config.popperConfig(defaultBsPopperConfig)
+        : this._config.popperConfig),
     };
   }
 
-  _selectMenuItem({
-    key,
-    target
-  }) {
+  _selectMenuItem({ key, target }) {
     const items = SelectorEngine.find(SELECTOR_VISIBLE_ITEMS, this._menu).filter(isVisible);
 
     if (!items.length) {
@@ -2238,10 +2322,8 @@ class Dropdown extends BaseComponent {
     } // if target isn't included in items (e.g. when expanding the dropdown)
     // allow cycling to get the last item in case key equals ARROW_UP_KEY
 
-
     getNextActiveElement(items, target, key === ARROW_DOWN_KEY, !items.includes(target)).focus();
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -2260,7 +2342,10 @@ class Dropdown extends BaseComponent {
   }
 
   static clearMenus(event) {
-    if (event && (event.button === RIGHT_MOUSE_BUTTON || event.type === 'keyup' && event.key !== TAB_KEY$1)) {
+    if (
+      event &&
+      (event.button === RIGHT_MOUSE_BUTTON || (event.type === 'keyup' && event.key !== TAB_KEY$1))
+    ) {
       return;
     }
 
@@ -2278,19 +2363,26 @@ class Dropdown extends BaseComponent {
       }
 
       const relatedTarget = {
-        relatedTarget: context._element
+        relatedTarget: context._element,
       };
 
       if (event) {
         const composedPath = event.composedPath();
         const isMenuTarget = composedPath.includes(context._menu);
 
-        if (composedPath.includes(context._element) || context._config.autoClose === 'inside' && !isMenuTarget || context._config.autoClose === 'outside' && isMenuTarget) {
+        if (
+          composedPath.includes(context._element) ||
+          (context._config.autoClose === 'inside' && !isMenuTarget) ||
+          (context._config.autoClose === 'outside' && isMenuTarget)
+        ) {
           continue;
         } // Tab navigation through the dropdown menu or events from contained inputs shouldn't close the menu
 
-
-        if (context._menu.contains(event.target) && (event.type === 'keyup' && event.key === TAB_KEY$1 || /input|select|option|textarea|form/i.test(event.target.tagName))) {
+        if (
+          context._menu.contains(event.target) &&
+          ((event.type === 'keyup' && event.key === TAB_KEY$1) ||
+            /input|select|option|textarea|form/i.test(event.target.tagName))
+        ) {
           continue;
         }
 
@@ -2315,7 +2407,14 @@ class Dropdown extends BaseComponent {
     //  - If key is other than escape
     //    - If key is not up or down => not a dropdown command
     //    - If trigger inside the menu => not a dropdown command
-    if (/input|textarea/i.test(event.target.tagName) ? event.key === SPACE_KEY || event.key !== ESCAPE_KEY$2 && (event.key !== ARROW_DOWN_KEY && event.key !== ARROW_UP_KEY || event.target.closest(SELECTOR_MENU)) : !REGEXP_KEYDOWN.test(event.key)) {
+    if (
+      /input|textarea/i.test(event.target.tagName)
+        ? event.key === SPACE_KEY ||
+          (event.key !== ESCAPE_KEY$2 &&
+            ((event.key !== ARROW_DOWN_KEY && event.key !== ARROW_UP_KEY) ||
+              event.target.closest(SELECTOR_MENU)))
+        : !REGEXP_KEYDOWN.test(event.key)
+    ) {
       return;
     }
 
@@ -2332,7 +2431,9 @@ class Dropdown extends BaseComponent {
       return;
     }
 
-    const getToggleButton = this.matches(SELECTOR_DATA_TOGGLE$3) ? this : SelectorEngine.prev(this, SELECTOR_DATA_TOGGLE$3)[0];
+    const getToggleButton = this.matches(SELECTOR_DATA_TOGGLE$3)
+      ? this
+      : SelectorEngine.prev(this, SELECTOR_DATA_TOGGLE$3)[0];
     const instance = Dropdown.getOrCreateInstance(getToggleButton);
 
     if (event.key === ESCAPE_KEY$2) {
@@ -2354,7 +2455,6 @@ class Dropdown extends BaseComponent {
       Dropdown.clearMenus();
     }
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -2362,8 +2462,12 @@ class Dropdown extends BaseComponent {
  * ------------------------------------------------------------------------
  */
 
-
-EventHandler.on(document, EVENT_KEYDOWN_DATA_API, SELECTOR_DATA_TOGGLE$3, Dropdown.dataApiKeydownHandler);
+EventHandler.on(
+  document,
+  EVENT_KEYDOWN_DATA_API,
+  SELECTOR_DATA_TOGGLE$3,
+  Dropdown.dataApiKeydownHandler,
+);
 EventHandler.on(document, EVENT_KEYDOWN_DATA_API, SELECTOR_MENU, Dropdown.dataApiKeydownHandler);
 EventHandler.on(document, EVENT_CLICK_DATA_API$3, Dropdown.clearMenus);
 EventHandler.on(document, EVENT_KEYUP_DATA_API, Dropdown.clearMenus);
@@ -2405,13 +2509,23 @@ class ScrollBarHelper {
 
     this._disableOverFlow(); // give padding to element to balance the hidden scrollbar width
 
+    this._setElementAttributes(
+      this._element,
+      'paddingRight',
+      (calculatedValue) => calculatedValue + width,
+    ); // trick: We adjust positive paddingRight and negative marginRight to sticky-top elements to keep showing fullwidth
 
-    this._setElementAttributes(this._element, 'paddingRight', calculatedValue => calculatedValue + width); // trick: We adjust positive paddingRight and negative marginRight to sticky-top elements to keep showing fullwidth
+    this._setElementAttributes(
+      SELECTOR_FIXED_CONTENT,
+      'paddingRight',
+      (calculatedValue) => calculatedValue + width,
+    );
 
-
-    this._setElementAttributes(SELECTOR_FIXED_CONTENT, 'paddingRight', calculatedValue => calculatedValue + width);
-
-    this._setElementAttributes(SELECTOR_STICKY_CONTENT, 'marginRight', calculatedValue => calculatedValue - width);
+    this._setElementAttributes(
+      SELECTOR_STICKY_CONTENT,
+      'marginRight',
+      (calculatedValue) => calculatedValue - width,
+    );
   }
 
   _disableOverFlow() {
@@ -2423,7 +2537,7 @@ class ScrollBarHelper {
   _setElementAttributes(selector, styleProp, callback) {
     const scrollbarWidth = this.getWidth();
 
-    const manipulationCallBack = element => {
+    const manipulationCallBack = (element) => {
       if (element !== this._element && window.innerWidth > element.clientWidth + scrollbarWidth) {
         return;
       }
@@ -2456,7 +2570,7 @@ class ScrollBarHelper {
   }
 
   _resetElementAttributes(selector, styleProp) {
-    const manipulationCallBack = element => {
+    const manipulationCallBack = (element) => {
       const value = Manipulator.getDataAttribute(element, styleProp);
 
       if (typeof value === 'undefined') {
@@ -2481,7 +2595,6 @@ class ScrollBarHelper {
   isOverflowing() {
     return this.getWidth() > 0;
   }
-
 }
 
 /**
@@ -2497,14 +2610,14 @@ const Default$7 = {
   isAnimated: false,
   rootElement: 'body',
   // give the choice to place backdrop under different elements
-  clickCallback: null
+  clickCallback: null,
 };
 const DefaultType$7 = {
   className: 'string',
   isVisible: 'boolean',
   isAnimated: 'boolean',
   rootElement: '(element|string)',
-  clickCallback: '(function|null)'
+  clickCallback: '(function|null)',
 };
 const NAME$8 = 'backdrop';
 const CLASS_NAME_FADE$4 = 'fade';
@@ -2551,7 +2664,6 @@ class Backdrop {
     });
   } // Private
 
-
   _getElement() {
     if (!this._element) {
       const backdrop = document.createElement('div');
@@ -2568,9 +2680,7 @@ class Backdrop {
   }
 
   _getConfig(config) {
-    config = { ...Default$7,
-      ...(typeof config === 'object' ? config : {})
-    }; // use getElement() with the default "body" to get a fresh Element on each instantiation
+    config = { ...Default$7, ...(typeof config === 'object' ? config : {}) }; // use getElement() with the default "body" to get a fresh Element on each instantiation
 
     config.rootElement = getElement(config.rootElement);
     typeCheckConfig(NAME$8, config, DefaultType$7);
@@ -2605,7 +2715,6 @@ class Backdrop {
   _emulateAnimation(callback) {
     executeAfterTransition(callback, this._getElement(), this._config.isAnimated);
   }
-
 }
 
 /**
@@ -2617,11 +2726,11 @@ class Backdrop {
 const Default$6 = {
   trapElement: null,
   // The element to trap focus inside of
-  autofocus: true
+  autofocus: true,
 };
 const DefaultType$6 = {
   trapElement: 'element',
-  autofocus: 'boolean'
+  autofocus: 'boolean',
 };
 const NAME$7 = 'focustrap';
 const DATA_KEY$7 = 'bs.focustrap';
@@ -2640,10 +2749,7 @@ class FocusTrap {
   }
 
   activate() {
-    const {
-      trapElement,
-      autofocus
-    } = this._config;
+    const { trapElement, autofocus } = this._config;
 
     if (this._isActive) {
       return;
@@ -2655,8 +2761,8 @@ class FocusTrap {
 
     EventHandler.off(document, EVENT_KEY$7); // guard against infinite focus loop
 
-    EventHandler.on(document, EVENT_FOCUSIN$1, event => this._handleFocusin(event));
-    EventHandler.on(document, EVENT_KEYDOWN_TAB, event => this._handleKeydown(event));
+    EventHandler.on(document, EVENT_FOCUSIN$1, (event) => this._handleFocusin(event));
+    EventHandler.on(document, EVENT_KEYDOWN_TAB, (event) => this._handleKeydown(event));
     this._isActive = true;
   }
 
@@ -2669,14 +2775,9 @@ class FocusTrap {
     EventHandler.off(document, EVENT_KEY$7);
   } // Private
 
-
   _handleFocusin(event) {
-    const {
-      target
-    } = event;
-    const {
-      trapElement
-    } = this._config;
+    const { target } = event;
+    const { trapElement } = this._config;
 
     if (target === document || target === trapElement || trapElement.contains(target)) {
       return;
@@ -2702,13 +2803,10 @@ class FocusTrap {
   }
 
   _getConfig(config) {
-    config = { ...Default$6,
-      ...(typeof config === 'object' ? config : {})
-    };
+    config = { ...Default$6, ...(typeof config === 'object' ? config : {}) };
     typeCheckConfig(NAME$7, config, DefaultType$6);
     return config;
   }
-
 }
 
 /**
@@ -2731,12 +2829,12 @@ const ESCAPE_KEY$1 = 'Escape';
 const Default$5 = {
   backdrop: true,
   keyboard: true,
-  focus: true
+  focus: true,
 };
 const DefaultType$5 = {
   backdrop: '(boolean|string)',
   keyboard: 'boolean',
-  focus: 'boolean'
+  focus: 'boolean',
 };
 const EVENT_HIDE$3 = `hide${EVENT_KEY$6}`;
 const EVENT_HIDE_PREVENTED = `hidePrevented${EVENT_KEY$6}`;
@@ -2775,7 +2873,6 @@ class Modal extends BaseComponent {
     this._scrollBar = new ScrollBarHelper();
   } // Getters
 
-
   static get Default() {
     return Default$5;
   }
@@ -2783,7 +2880,6 @@ class Modal extends BaseComponent {
   static get NAME() {
     return NAME$6;
   } // Public
-
 
   toggle(relatedTarget) {
     return this._isShown ? this.hide() : this.show(relatedTarget);
@@ -2795,7 +2891,7 @@ class Modal extends BaseComponent {
     }
 
     const showEvent = EventHandler.trigger(this._element, EVENT_SHOW$3, {
-      relatedTarget
+      relatedTarget,
     });
 
     if (showEvent.defaultPrevented) {
@@ -2819,7 +2915,7 @@ class Modal extends BaseComponent {
     this._setResizeEvent();
 
     EventHandler.on(this._dialog, EVENT_MOUSEDOWN_DISMISS, () => {
-      EventHandler.one(this._element, EVENT_MOUSEUP_DISMISS, event => {
+      EventHandler.one(this._element, EVENT_MOUSEUP_DISMISS, (event) => {
         if (event.target === this._element) {
           this._ignoreBackdropClick = true;
         }
@@ -2863,7 +2959,7 @@ class Modal extends BaseComponent {
   }
 
   dispose() {
-    [window, this._dialog].forEach(htmlElement => EventHandler.off(htmlElement, EVENT_KEY$6));
+    [window, this._dialog].forEach((htmlElement) => EventHandler.off(htmlElement, EVENT_KEY$6));
 
     this._backdrop.dispose();
 
@@ -2876,25 +2972,25 @@ class Modal extends BaseComponent {
     this._adjustDialog();
   } // Private
 
-
   _initializeBackDrop() {
     return new Backdrop({
       isVisible: Boolean(this._config.backdrop),
       // 'static' option will be translated to true, and booleans will keep their value
-      isAnimated: this._isAnimated()
+      isAnimated: this._isAnimated(),
     });
   }
 
   _initializeFocusTrap() {
     return new FocusTrap({
-      trapElement: this._element
+      trapElement: this._element,
     });
   }
 
   _getConfig(config) {
-    config = { ...Default$5,
+    config = {
+      ...Default$5,
       ...Manipulator.getDataAttributes(this._element),
-      ...(typeof config === 'object' ? config : {})
+      ...(typeof config === 'object' ? config : {}),
     };
     typeCheckConfig(NAME$6, config, DefaultType$5);
     return config;
@@ -2937,7 +3033,7 @@ class Modal extends BaseComponent {
 
       this._isTransitioning = false;
       EventHandler.trigger(this._element, EVENT_SHOWN$3, {
-        relatedTarget
+        relatedTarget,
       });
     };
 
@@ -2946,7 +3042,7 @@ class Modal extends BaseComponent {
 
   _setEscapeEvent() {
     if (this._isShown) {
-      EventHandler.on(this._element, EVENT_KEYDOWN_DISMISS$1, event => {
+      EventHandler.on(this._element, EVENT_KEYDOWN_DISMISS$1, (event) => {
         if (this._config.keyboard && event.key === ESCAPE_KEY$1) {
           event.preventDefault();
           this.hide();
@@ -2990,7 +3086,7 @@ class Modal extends BaseComponent {
   }
 
   _showBackdrop(callback) {
-    EventHandler.on(this._element, EVENT_CLICK_DISMISS, event => {
+    EventHandler.on(this._element, EVENT_CLICK_DISMISS, (event) => {
       if (this._ignoreBackdropClick) {
         this._ignoreBackdropClick = false;
         return;
@@ -3021,14 +3117,13 @@ class Modal extends BaseComponent {
       return;
     }
 
-    const {
-      classList,
-      scrollHeight,
-      style
-    } = this._element;
+    const { classList, scrollHeight, style } = this._element;
     const isModalOverflowing = scrollHeight > document.documentElement.clientHeight; // return if the following background transition hasn't yet completed
 
-    if (!isModalOverflowing && style.overflowY === 'hidden' || classList.contains(CLASS_NAME_STATIC)) {
+    if (
+      (!isModalOverflowing && style.overflowY === 'hidden') ||
+      classList.contains(CLASS_NAME_STATIC)
+    ) {
       return;
     }
 
@@ -3053,7 +3148,6 @@ class Modal extends BaseComponent {
   // the following methods are used to handle overflowing modals
   // ----------------------------------------------------------------------
 
-
   _adjustDialog() {
     const isModalOverflowing = this._element.scrollHeight > document.documentElement.clientHeight;
 
@@ -3061,11 +3155,17 @@ class Modal extends BaseComponent {
 
     const isBodyOverflowing = scrollbarWidth > 0;
 
-    if (!isBodyOverflowing && isModalOverflowing && !isRTL() || isBodyOverflowing && !isModalOverflowing && isRTL()) {
+    if (
+      (!isBodyOverflowing && isModalOverflowing && !isRTL()) ||
+      (isBodyOverflowing && !isModalOverflowing && isRTL())
+    ) {
       this._element.style.paddingLeft = `${scrollbarWidth}px`;
     }
 
-    if (isBodyOverflowing && !isModalOverflowing && !isRTL() || !isBodyOverflowing && isModalOverflowing && isRTL()) {
+    if (
+      (isBodyOverflowing && !isModalOverflowing && !isRTL()) ||
+      (!isBodyOverflowing && isModalOverflowing && isRTL())
+    ) {
       this._element.style.paddingRight = `${scrollbarWidth}px`;
     }
   }
@@ -3074,7 +3174,6 @@ class Modal extends BaseComponent {
     this._element.style.paddingLeft = '';
     this._element.style.paddingRight = '';
   } // Static
-
 
   static jQueryInterface(config, relatedTarget) {
     return this.each(function () {
@@ -3091,14 +3190,12 @@ class Modal extends BaseComponent {
       data[config](relatedTarget);
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
  * Data Api implementation
  * ------------------------------------------------------------------------
  */
-
 
 EventHandler.on(document, EVENT_CLICK_DATA_API$2, SELECTOR_DATA_TOGGLE$2, function (event) {
   const target = getElementFromSelector(this);
@@ -3107,7 +3204,7 @@ EventHandler.on(document, EVENT_CLICK_DATA_API$2, SELECTOR_DATA_TOGGLE$2, functi
     event.preventDefault();
   }
 
-  EventHandler.one(target, EVENT_SHOW$3, showEvent => {
+  EventHandler.one(target, EVENT_SHOW$3, (showEvent) => {
     if (showEvent.defaultPrevented) {
       // only register focus restorer if modal will actually get shown
       return;
@@ -3153,12 +3250,12 @@ const ESCAPE_KEY = 'Escape';
 const Default$4 = {
   backdrop: true,
   keyboard: true,
-  scroll: false
+  scroll: false,
 };
 const DefaultType$4 = {
   backdrop: 'boolean',
   keyboard: 'boolean',
-  scroll: 'boolean'
+  scroll: 'boolean',
 };
 const CLASS_NAME_SHOW$3 = 'show';
 const CLASS_NAME_BACKDROP = 'offcanvas-backdrop';
@@ -3187,7 +3284,6 @@ class Offcanvas extends BaseComponent {
     this._addEventListeners();
   } // Getters
 
-
   static get NAME() {
     return NAME$5;
   }
@@ -3195,7 +3291,6 @@ class Offcanvas extends BaseComponent {
   static get Default() {
     return Default$4;
   } // Public
-
 
   toggle(relatedTarget) {
     return this._isShown ? this.hide() : this.show(relatedTarget);
@@ -3207,7 +3302,7 @@ class Offcanvas extends BaseComponent {
     }
 
     const showEvent = EventHandler.trigger(this._element, EVENT_SHOW$2, {
-      relatedTarget
+      relatedTarget,
     });
 
     if (showEvent.defaultPrevented) {
@@ -3237,7 +3332,7 @@ class Offcanvas extends BaseComponent {
       }
 
       EventHandler.trigger(this._element, EVENT_SHOWN$2, {
-        relatedTarget
+        relatedTarget,
       });
     };
 
@@ -3292,11 +3387,11 @@ class Offcanvas extends BaseComponent {
     super.dispose();
   } // Private
 
-
   _getConfig(config) {
-    config = { ...Default$4,
+    config = {
+      ...Default$4,
       ...Manipulator.getDataAttributes(this._element),
-      ...(typeof config === 'object' ? config : {})
+      ...(typeof config === 'object' ? config : {}),
     };
     typeCheckConfig(NAME$5, config, DefaultType$4);
     return config;
@@ -3308,24 +3403,23 @@ class Offcanvas extends BaseComponent {
       isVisible: this._config.backdrop,
       isAnimated: true,
       rootElement: this._element.parentNode,
-      clickCallback: () => this.hide()
+      clickCallback: () => this.hide(),
     });
   }
 
   _initializeFocusTrap() {
     return new FocusTrap({
-      trapElement: this._element
+      trapElement: this._element,
     });
   }
 
   _addEventListeners() {
-    EventHandler.on(this._element, EVENT_KEYDOWN_DISMISS, event => {
+    EventHandler.on(this._element, EVENT_KEYDOWN_DISMISS, (event) => {
       if (this._config.keyboard && event.key === ESCAPE_KEY) {
         this.hide();
       }
     });
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -3342,14 +3436,12 @@ class Offcanvas extends BaseComponent {
       data[config](this);
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
  * Data Api implementation
  * ------------------------------------------------------------------------
  */
-
 
 EventHandler.on(document, EVENT_CLICK_DATA_API$1, SELECTOR_DATA_TOGGLE$1, function (event) {
   const target = getElementFromSelector(this);
@@ -3378,7 +3470,9 @@ EventHandler.on(document, EVENT_CLICK_DATA_API$1, SELECTOR_DATA_TOGGLE$1, functi
   const data = Offcanvas.getOrCreateInstance(target);
   data.toggle(this);
 });
-EventHandler.on(window, EVENT_LOAD_DATA_API$1, () => SelectorEngine.find(OPEN_SELECTOR).forEach(el => Offcanvas.getOrCreateInstance(el).show()));
+EventHandler.on(window, EVENT_LOAD_DATA_API$1, () =>
+  SelectorEngine.find(OPEN_SELECTOR).forEach((el) => Offcanvas.getOrCreateInstance(el).show()),
+);
 enableDismissTrigger(Offcanvas);
 /**
  * ------------------------------------------------------------------------
@@ -3394,7 +3488,16 @@ defineJQueryPlugin(Offcanvas);
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  * --------------------------------------------------------------------------
  */
-const uriAttrs = new Set(['background', 'cite', 'href', 'itemtype', 'longdesc', 'poster', 'src', 'xlink:href']);
+const uriAttrs = new Set([
+  'background',
+  'cite',
+  'href',
+  'itemtype',
+  'longdesc',
+  'poster',
+  'src',
+  'xlink:href',
+]);
 const ARIA_ATTRIBUTE_PATTERN = /^aria-[\w-]*$/i;
 /**
  * A pattern that recognizes a commonly useful subset of URLs that are safe.
@@ -3409,20 +3512,23 @@ const SAFE_URL_PATTERN = /^(?:(?:https?|mailto|ftp|tel|file):|[^#&/:?]*(?:[#/?]|
  * Shoutout to Angular 7 https://github.com/angular/angular/blob/7.2.4/packages/core/src/sanitization/url_sanitizer.ts
  */
 
-const DATA_URL_PATTERN = /^data:(?:image\/(?:bmp|gif|jpeg|jpg|png|tiff|webp)|video\/(?:mpeg|mp4|ogg|webm)|audio\/(?:mp3|oga|ogg|opus));base64,[\d+/a-z]+=*$/i;
+const DATA_URL_PATTERN =
+  /^data:(?:image\/(?:bmp|gif|jpeg|jpg|png|tiff|webp)|video\/(?:mpeg|mp4|ogg|webm)|audio\/(?:mp3|oga|ogg|opus));base64,[\d+/a-z]+=*$/i;
 
 const allowedAttribute = (attr, allowedAttributeList) => {
   const attrName = attr.nodeName.toLowerCase();
 
   if (allowedAttributeList.includes(attrName)) {
     if (uriAttrs.has(attrName)) {
-      return Boolean(SAFE_URL_PATTERN.test(attr.nodeValue) || DATA_URL_PATTERN.test(attr.nodeValue));
+      return Boolean(
+        SAFE_URL_PATTERN.test(attr.nodeValue) || DATA_URL_PATTERN.test(attr.nodeValue),
+      );
     }
 
     return true;
   }
 
-  const regExp = allowedAttributeList.filter(attrRegex => attrRegex instanceof RegExp); // Check if a regular expression validates the attribute.
+  const regExp = allowedAttributeList.filter((attrRegex) => attrRegex instanceof RegExp); // Check if a regular expression validates the attribute.
 
   for (let i = 0, len = regExp.length; i < len; i++) {
     if (regExp[i].test(attrName)) {
@@ -3464,7 +3570,7 @@ const DefaultAllowlist = {
   sup: [],
   strong: [],
   u: [],
-  ul: []
+  ul: [],
 };
 function sanitizeHtml(unsafeHtml, allowList, sanitizeFn) {
   if (!unsafeHtml.length) {
@@ -3491,7 +3597,7 @@ function sanitizeHtml(unsafeHtml, allowList, sanitizeFn) {
 
     const attributeList = [].concat(...el.attributes);
     const allowedAttributes = [].concat(allowList['*'] || [], allowList[elName] || []);
-    attributeList.forEach(attr => {
+    attributeList.forEach((attr) => {
       if (!allowedAttribute(attr, allowedAttributes)) {
         el.removeAttribute(attr.nodeName);
       }
@@ -3535,18 +3641,22 @@ const DefaultType$3 = {
   sanitize: 'boolean',
   sanitizeFn: '(null|function)',
   allowList: 'object',
-  popperConfig: '(null|object|function)'
+  popperConfig: '(null|object|function)',
 };
 const AttachmentMap = {
   AUTO: 'auto',
   TOP: 'top',
   RIGHT: isRTL() ? 'left' : 'right',
   BOTTOM: 'bottom',
-  LEFT: isRTL() ? 'right' : 'left'
+  LEFT: isRTL() ? 'right' : 'left',
 };
 const Default$3 = {
   animation: true,
-  template: '<div class="tooltip" role="tooltip">' + '<div class="tooltip-arrow"></div>' + '<div class="tooltip-inner"></div>' + '</div>',
+  template:
+    '<div class="tooltip" role="tooltip">' +
+    '<div class="tooltip-arrow"></div>' +
+    '<div class="tooltip-inner"></div>' +
+    '</div>',
   trigger: 'hover focus',
   title: '',
   delay: 0,
@@ -3561,7 +3671,7 @@ const Default$3 = {
   sanitize: true,
   sanitizeFn: null,
   allowList: DefaultAllowlist,
-  popperConfig: null
+  popperConfig: null,
 };
 const Event$2 = {
   HIDE: `hide${EVENT_KEY$4}`,
@@ -3573,7 +3683,7 @@ const Event$2 = {
   FOCUSIN: `focusin${EVENT_KEY$4}`,
   FOCUSOUT: `focusout${EVENT_KEY$4}`,
   MOUSEENTER: `mouseenter${EVENT_KEY$4}`,
-  MOUSELEAVE: `mouseleave${EVENT_KEY$4}`
+  MOUSELEAVE: `mouseleave${EVENT_KEY$4}`,
 };
 const CLASS_NAME_FADE$2 = 'fade';
 const CLASS_NAME_MODAL = 'modal';
@@ -3596,7 +3706,7 @@ const TRIGGER_MANUAL = 'manual';
 class Tooltip extends BaseComponent {
   constructor(element, config) {
     if (typeof Popper === 'undefined') {
-      throw new TypeError('Bootstrap\'s tooltips require Popper (https://popper.js.org)');
+      throw new TypeError("Bootstrap's tooltips require Popper (https://popper.js.org)");
     }
 
     super(element); // private
@@ -3613,7 +3723,6 @@ class Tooltip extends BaseComponent {
     this._setListeners();
   } // Getters
 
-
   static get Default() {
     return Default$3;
   }
@@ -3629,7 +3738,6 @@ class Tooltip extends BaseComponent {
   static get DefaultType() {
     return DefaultType$3;
   } // Public
-
 
   enable() {
     this._isEnabled = true;
@@ -3671,7 +3779,11 @@ class Tooltip extends BaseComponent {
 
   dispose() {
     clearTimeout(this._timeout);
-    EventHandler.off(this._element.closest(SELECTOR_MODAL), EVENT_MODAL_HIDE, this._hideModalHandler);
+    EventHandler.off(
+      this._element.closest(SELECTOR_MODAL),
+      EVENT_MODAL_HIDE,
+      this._hideModalHandler,
+    );
 
     if (this.tip) {
       this.tip.remove();
@@ -3695,7 +3807,10 @@ class Tooltip extends BaseComponent {
 
     const showEvent = EventHandler.trigger(this._element, this.constructor.Event.SHOW);
     const shadowRoot = findShadowRoot(this._element);
-    const isInTheDom = shadowRoot === null ? this._element.ownerDocument.documentElement.contains(this._element) : shadowRoot.contains(this._element);
+    const isInTheDom =
+      shadowRoot === null
+        ? this._element.ownerDocument.documentElement.contains(this._element)
+        : shadowRoot.contains(this._element);
 
     if (showEvent.defaultPrevented || !isInTheDom) {
       return;
@@ -3711,15 +3826,16 @@ class Tooltip extends BaseComponent {
       tip.classList.add(CLASS_NAME_FADE$2);
     }
 
-    const placement = typeof this._config.placement === 'function' ? this._config.placement.call(this, tip, this._element) : this._config.placement;
+    const placement =
+      typeof this._config.placement === 'function'
+        ? this._config.placement.call(this, tip, this._element)
+        : this._config.placement;
 
     const attachment = this._getAttachment(placement);
 
     this._addAttachmentClass(attachment);
 
-    const {
-      container
-    } = this._config;
+    const { container } = this._config;
     Data.set(tip, this.constructor.DATA_KEY, this);
 
     if (!this._element.ownerDocument.documentElement.contains(this.tip)) {
@@ -3744,9 +3860,8 @@ class Tooltip extends BaseComponent {
     // only needed because of broken event delegation on iOS
     // https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html
 
-
     if ('ontouchstart' in document.documentElement) {
-      [].concat(...document.body.children).forEach(element => {
+      [].concat(...document.body.children).forEach((element) => {
         EventHandler.on(element, 'mouseover', noop);
       });
     }
@@ -3805,7 +3920,9 @@ class Tooltip extends BaseComponent {
     // empty mouseover listeners we added for iOS support
 
     if ('ontouchstart' in document.documentElement) {
-      [].concat(...document.body.children).forEach(element => EventHandler.off(element, 'mouseover', noop));
+      []
+        .concat(...document.body.children)
+        .forEach((element) => EventHandler.off(element, 'mouseover', noop));
     }
 
     this._activeTrigger[TRIGGER_CLICK] = false;
@@ -3823,7 +3940,6 @@ class Tooltip extends BaseComponent {
       this._popper.update();
     }
   } // Protected
-
 
   isWithContent() {
     return Boolean(this.getTitle());
@@ -3854,7 +3970,6 @@ class Tooltip extends BaseComponent {
       templateElement.remove();
       return;
     } // we use append for html objects to maintain js events
-
 
     this.setElementContent(templateElement, content);
   }
@@ -3908,22 +4023,22 @@ class Tooltip extends BaseComponent {
     return attachment;
   } // Private
 
-
   _initializeOnDelegatedTarget(event, context) {
-    return context || this.constructor.getOrCreateInstance(event.delegateTarget, this._getDelegateConfig());
+    return (
+      context ||
+      this.constructor.getOrCreateInstance(event.delegateTarget, this._getDelegateConfig())
+    );
   }
 
   _getOffset() {
-    const {
-      offset
-    } = this._config;
+    const { offset } = this._config;
 
     if (typeof offset === 'string') {
-      return offset.split(',').map(val => Number.parseInt(val, 10));
+      return offset.split(',').map((val) => Number.parseInt(val, 10));
     }
 
     if (typeof offset === 'function') {
-      return popperData => offset(popperData, this._element);
+      return (popperData) => offset(popperData, this._element);
     }
 
     return offset;
@@ -3936,45 +4051,56 @@ class Tooltip extends BaseComponent {
   _getPopperConfig(attachment) {
     const defaultBsPopperConfig = {
       placement: attachment,
-      modifiers: [{
-        name: 'flip',
-        options: {
-          fallbackPlacements: this._config.fallbackPlacements
-        }
-      }, {
-        name: 'offset',
-        options: {
-          offset: this._getOffset()
-        }
-      }, {
-        name: 'preventOverflow',
-        options: {
-          boundary: this._config.boundary
-        }
-      }, {
-        name: 'arrow',
-        options: {
-          element: `.${this.constructor.NAME}-arrow`
-        }
-      }, {
-        name: 'onChange',
-        enabled: true,
-        phase: 'afterWrite',
-        fn: data => this._handlePopperPlacementChange(data)
-      }],
-      onFirstUpdate: data => {
+      modifiers: [
+        {
+          name: 'flip',
+          options: {
+            fallbackPlacements: this._config.fallbackPlacements,
+          },
+        },
+        {
+          name: 'offset',
+          options: {
+            offset: this._getOffset(),
+          },
+        },
+        {
+          name: 'preventOverflow',
+          options: {
+            boundary: this._config.boundary,
+          },
+        },
+        {
+          name: 'arrow',
+          options: {
+            element: `.${this.constructor.NAME}-arrow`,
+          },
+        },
+        {
+          name: 'onChange',
+          enabled: true,
+          phase: 'afterWrite',
+          fn: (data) => this._handlePopperPlacementChange(data),
+        },
+      ],
+      onFirstUpdate: (data) => {
         if (data.options.placement !== data.placement) {
           this._handlePopperPlacementChange(data);
         }
-      }
+      },
     };
-    return { ...defaultBsPopperConfig,
-      ...(typeof this._config.popperConfig === 'function' ? this._config.popperConfig(defaultBsPopperConfig) : this._config.popperConfig)
+    return {
+      ...defaultBsPopperConfig,
+      ...(typeof this._config.popperConfig === 'function'
+        ? this._config.popperConfig(defaultBsPopperConfig)
+        : this._config.popperConfig),
     };
   }
 
   _addAttachmentClass(attachment) {
-    this.getTipElement().classList.add(`${this._getBasicClassPrefix()}-${this.updateAttachment(attachment)}`);
+    this.getTipElement().classList.add(
+      `${this._getBasicClassPrefix()}-${this.updateAttachment(attachment)}`,
+    );
   }
 
   _getAttachment(placement) {
@@ -3984,14 +4110,29 @@ class Tooltip extends BaseComponent {
   _setListeners() {
     const triggers = this._config.trigger.split(' ');
 
-    triggers.forEach(trigger => {
+    triggers.forEach((trigger) => {
       if (trigger === 'click') {
-        EventHandler.on(this._element, this.constructor.Event.CLICK, this._config.selector, event => this.toggle(event));
+        EventHandler.on(
+          this._element,
+          this.constructor.Event.CLICK,
+          this._config.selector,
+          (event) => this.toggle(event),
+        );
       } else if (trigger !== TRIGGER_MANUAL) {
-        const eventIn = trigger === TRIGGER_HOVER ? this.constructor.Event.MOUSEENTER : this.constructor.Event.FOCUSIN;
-        const eventOut = trigger === TRIGGER_HOVER ? this.constructor.Event.MOUSELEAVE : this.constructor.Event.FOCUSOUT;
-        EventHandler.on(this._element, eventIn, this._config.selector, event => this._enter(event));
-        EventHandler.on(this._element, eventOut, this._config.selector, event => this._leave(event));
+        const eventIn =
+          trigger === TRIGGER_HOVER
+            ? this.constructor.Event.MOUSEENTER
+            : this.constructor.Event.FOCUSIN;
+        const eventOut =
+          trigger === TRIGGER_HOVER
+            ? this.constructor.Event.MOUSELEAVE
+            : this.constructor.Event.FOCUSOUT;
+        EventHandler.on(this._element, eventIn, this._config.selector, (event) =>
+          this._enter(event),
+        );
+        EventHandler.on(this._element, eventOut, this._config.selector, (event) =>
+          this._leave(event),
+        );
       }
     });
 
@@ -4001,13 +4142,14 @@ class Tooltip extends BaseComponent {
       }
     };
 
-    EventHandler.on(this._element.closest(SELECTOR_MODAL), EVENT_MODAL_HIDE, this._hideModalHandler);
+    EventHandler.on(
+      this._element.closest(SELECTOR_MODAL),
+      EVENT_MODAL_HIDE,
+      this._hideModalHandler,
+    );
 
     if (this._config.selector) {
-      this._config = { ...this._config,
-        trigger: 'manual',
-        selector: ''
-      };
+      this._config = { ...this._config, trigger: 'manual', selector: '' };
     } else {
       this._fixTitle();
     }
@@ -4036,7 +4178,10 @@ class Tooltip extends BaseComponent {
       context._activeTrigger[event.type === 'focusin' ? TRIGGER_FOCUS : TRIGGER_HOVER] = true;
     }
 
-    if (context.getTipElement().classList.contains(CLASS_NAME_SHOW$2) || context._hoverState === HOVER_STATE_SHOW) {
+    if (
+      context.getTipElement().classList.contains(CLASS_NAME_SHOW$2) ||
+      context._hoverState === HOVER_STATE_SHOW
+    ) {
       context._hoverState = HOVER_STATE_SHOW;
       return;
     }
@@ -4060,7 +4205,8 @@ class Tooltip extends BaseComponent {
     context = this._initializeOnDelegatedTarget(event, context);
 
     if (event) {
-      context._activeTrigger[event.type === 'focusout' ? TRIGGER_FOCUS : TRIGGER_HOVER] = context._element.contains(event.relatedTarget);
+      context._activeTrigger[event.type === 'focusout' ? TRIGGER_FOCUS : TRIGGER_HOVER] =
+        context._element.contains(event.relatedTarget);
     }
 
     if (context._isWithActiveTrigger()) {
@@ -4094,21 +4240,22 @@ class Tooltip extends BaseComponent {
 
   _getConfig(config) {
     const dataAttributes = Manipulator.getDataAttributes(this._element);
-    Object.keys(dataAttributes).forEach(dataAttr => {
+    Object.keys(dataAttributes).forEach((dataAttr) => {
       if (DISALLOWED_ATTRIBUTES.has(dataAttr)) {
         delete dataAttributes[dataAttr];
       }
     });
-    config = { ...this.constructor.Default,
+    config = {
+      ...this.constructor.Default,
       ...dataAttributes,
-      ...(typeof config === 'object' && config ? config : {})
+      ...(typeof config === 'object' && config ? config : {}),
     };
     config.container = config.container === false ? document.body : getElement(config.container);
 
     if (typeof config.delay === 'number') {
       config.delay = {
         show: config.delay,
-        hide: config.delay
+        hide: config.delay,
       };
     }
 
@@ -4140,7 +4287,6 @@ class Tooltip extends BaseComponent {
     // const keysWithDifferentValues = Object.entries(this._config).filter(entry => this.constructor.Default[entry[0]] !== this._config[entry[0]])
     // `Object.fromEntries(keysWithDifferentValues)`
 
-
     return config;
   }
 
@@ -4150,7 +4296,7 @@ class Tooltip extends BaseComponent {
     const tabClass = tip.getAttribute('class').match(basicClassPrefixRegex);
 
     if (tabClass !== null && tabClass.length > 0) {
-      tabClass.map(token => token.trim()).forEach(tClass => tip.classList.remove(tClass));
+      tabClass.map((token) => token.trim()).forEach((tClass) => tip.classList.remove(tClass));
     }
   }
 
@@ -4159,9 +4305,7 @@ class Tooltip extends BaseComponent {
   }
 
   _handlePopperPlacementChange(popperData) {
-    const {
-      state
-    } = popperData;
+    const { state } = popperData;
 
     if (!state) {
       return;
@@ -4173,7 +4317,6 @@ class Tooltip extends BaseComponent {
 
     this._addAttachmentClass(this._getAttachment(state.placement));
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -4188,7 +4331,6 @@ class Tooltip extends BaseComponent {
       }
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -4196,7 +4338,6 @@ class Tooltip extends BaseComponent {
  * ------------------------------------------------------------------------
  * add .Tooltip to jQuery only if jQuery is present
  */
-
 
 defineJQueryPlugin(Tooltip);
 
@@ -4216,16 +4357,20 @@ const NAME$3 = 'popover';
 const DATA_KEY$3 = 'bs.popover';
 const EVENT_KEY$3 = `.${DATA_KEY$3}`;
 const CLASS_PREFIX = 'bs-popover';
-const Default$2 = { ...Tooltip.Default,
+const Default$2 = {
+  ...Tooltip.Default,
   placement: 'right',
   offset: [0, 8],
   trigger: 'click',
   content: '',
-  template: '<div class="popover" role="tooltip">' + '<div class="popover-arrow"></div>' + '<h3 class="popover-header"></h3>' + '<div class="popover-body"></div>' + '</div>'
+  template:
+    '<div class="popover" role="tooltip">' +
+    '<div class="popover-arrow"></div>' +
+    '<h3 class="popover-header"></h3>' +
+    '<div class="popover-body"></div>' +
+    '</div>',
 };
-const DefaultType$2 = { ...Tooltip.DefaultType,
-  content: '(string|element|function)'
-};
+const DefaultType$2 = { ...Tooltip.DefaultType, content: '(string|element|function)' };
 const Event$1 = {
   HIDE: `hide${EVENT_KEY$3}`,
   HIDDEN: `hidden${EVENT_KEY$3}`,
@@ -4236,7 +4381,7 @@ const Event$1 = {
   FOCUSIN: `focusin${EVENT_KEY$3}`,
   FOCUSOUT: `focusout${EVENT_KEY$3}`,
   MOUSEENTER: `mouseenter${EVENT_KEY$3}`,
-  MOUSELEAVE: `mouseleave${EVENT_KEY$3}`
+  MOUSELEAVE: `mouseleave${EVENT_KEY$3}`,
 };
 const SELECTOR_TITLE = '.popover-header';
 const SELECTOR_CONTENT = '.popover-body';
@@ -4264,7 +4409,6 @@ class Popover extends Tooltip {
     return DefaultType$2;
   } // Overrides
 
-
   isWithContent() {
     return this.getTitle() || this._getContent();
   }
@@ -4275,7 +4419,6 @@ class Popover extends Tooltip {
     this._sanitizeAndSetContent(tip, this._getContent(), SELECTOR_CONTENT);
   } // Private
 
-
   _getContent() {
     return this._resolvePossibleFunction(this._config.content);
   }
@@ -4283,7 +4426,6 @@ class Popover extends Tooltip {
   _getBasicClassPrefix() {
     return CLASS_PREFIX;
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -4298,7 +4440,6 @@ class Popover extends Tooltip {
       }
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -4306,7 +4447,6 @@ class Popover extends Tooltip {
  * ------------------------------------------------------------------------
  * add .Popover to jQuery only if jQuery is present
  */
-
 
 defineJQueryPlugin(Popover);
 
@@ -4329,12 +4469,12 @@ const DATA_API_KEY$1 = '.data-api';
 const Default$1 = {
   offset: 10,
   method: 'auto',
-  target: ''
+  target: '',
 };
 const DefaultType$1 = {
   offset: 'number',
   method: 'string',
-  target: '(string|element)'
+  target: '(string|element)',
 };
 const EVENT_ACTIVATE = `activate${EVENT_KEY$2}`;
 const EVENT_SCROLL = `scroll${EVENT_KEY$2}`;
@@ -4372,7 +4512,6 @@ class ScrollSpy extends BaseComponent {
     this._process();
   } // Getters
 
-
   static get Default() {
     return Default$1;
   }
@@ -4381,33 +4520,37 @@ class ScrollSpy extends BaseComponent {
     return NAME$2;
   } // Public
 
-
   refresh() {
-    const autoMethod = this._scrollElement === this._scrollElement.window ? METHOD_OFFSET : METHOD_POSITION;
+    const autoMethod =
+      this._scrollElement === this._scrollElement.window ? METHOD_OFFSET : METHOD_POSITION;
     const offsetMethod = this._config.method === 'auto' ? autoMethod : this._config.method;
     const offsetBase = offsetMethod === METHOD_POSITION ? this._getScrollTop() : 0;
     this._offsets = [];
     this._targets = [];
     this._scrollHeight = this._getScrollHeight();
     const targets = SelectorEngine.find(SELECTOR_LINK_ITEMS, this._config.target);
-    targets.map(element => {
-      const targetSelector = getSelectorFromElement(element);
-      const target = targetSelector ? SelectorEngine.findOne(targetSelector) : null;
+    targets
+      .map((element) => {
+        const targetSelector = getSelectorFromElement(element);
+        const target = targetSelector ? SelectorEngine.findOne(targetSelector) : null;
 
-      if (target) {
-        const targetBCR = target.getBoundingClientRect();
+        if (target) {
+          const targetBCR = target.getBoundingClientRect();
 
-        if (targetBCR.width || targetBCR.height) {
-          return [Manipulator[offsetMethod](target).top + offsetBase, targetSelector];
+          if (targetBCR.width || targetBCR.height) {
+            return [Manipulator[offsetMethod](target).top + offsetBase, targetSelector];
+          }
         }
-      }
 
-      return null;
-    }).filter(item => item).sort((a, b) => a[0] - b[0]).forEach(item => {
-      this._offsets.push(item[0]);
+        return null;
+      })
+      .filter((item) => item)
+      .sort((a, b) => a[0] - b[0])
+      .forEach((item) => {
+        this._offsets.push(item[0]);
 
-      this._targets.push(item[1]);
-    });
+        this._targets.push(item[1]);
+      });
   }
 
   dispose() {
@@ -4415,11 +4558,11 @@ class ScrollSpy extends BaseComponent {
     super.dispose();
   } // Private
 
-
   _getConfig(config) {
-    config = { ...Default$1,
+    config = {
+      ...Default$1,
       ...Manipulator.getDataAttributes(this._element),
-      ...(typeof config === 'object' && config ? config : {})
+      ...(typeof config === 'object' && config ? config : {}),
     };
     config.target = getElement(config.target) || document.documentElement;
     typeCheckConfig(NAME$2, config, DefaultType$1);
@@ -4427,15 +4570,22 @@ class ScrollSpy extends BaseComponent {
   }
 
   _getScrollTop() {
-    return this._scrollElement === window ? this._scrollElement.pageYOffset : this._scrollElement.scrollTop;
+    return this._scrollElement === window
+      ? this._scrollElement.pageYOffset
+      : this._scrollElement.scrollTop;
   }
 
   _getScrollHeight() {
-    return this._scrollElement.scrollHeight || Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    return (
+      this._scrollElement.scrollHeight ||
+      Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)
+    );
   }
 
   _getOffsetHeight() {
-    return this._scrollElement === window ? window.innerHeight : this._scrollElement.getBoundingClientRect().height;
+    return this._scrollElement === window
+      ? window.innerHeight
+      : this._scrollElement.getBoundingClientRect().height;
   }
 
   _process() {
@@ -4467,8 +4617,11 @@ class ScrollSpy extends BaseComponent {
       return;
     }
 
-    for (let i = this._offsets.length; i--;) {
-      const isActiveTarget = this._activeTarget !== this._targets[i] && scrollTop >= this._offsets[i] && (typeof this._offsets[i + 1] === 'undefined' || scrollTop < this._offsets[i + 1]);
+    for (let i = this._offsets.length; i--; ) {
+      const isActiveTarget =
+        this._activeTarget !== this._targets[i] &&
+        scrollTop >= this._offsets[i] &&
+        (typeof this._offsets[i + 1] === 'undefined' || scrollTop < this._offsets[i + 1]);
 
       if (isActiveTarget) {
         this._activate(this._targets[i]);
@@ -4481,33 +4634,43 @@ class ScrollSpy extends BaseComponent {
 
     this._clear();
 
-    const queries = SELECTOR_LINK_ITEMS.split(',').map(selector => `${selector}[data-bs-target="${target}"],${selector}[href="${target}"]`);
+    const queries = SELECTOR_LINK_ITEMS.split(',').map(
+      (selector) => `${selector}[data-bs-target="${target}"],${selector}[href="${target}"]`,
+    );
     const link = SelectorEngine.findOne(queries.join(','), this._config.target);
     link.classList.add(CLASS_NAME_ACTIVE$1);
 
     if (link.classList.contains(CLASS_NAME_DROPDOWN_ITEM)) {
-      SelectorEngine.findOne(SELECTOR_DROPDOWN_TOGGLE$1, link.closest(SELECTOR_DROPDOWN$1)).classList.add(CLASS_NAME_ACTIVE$1);
+      SelectorEngine.findOne(
+        SELECTOR_DROPDOWN_TOGGLE$1,
+        link.closest(SELECTOR_DROPDOWN$1),
+      ).classList.add(CLASS_NAME_ACTIVE$1);
     } else {
-      SelectorEngine.parents(link, SELECTOR_NAV_LIST_GROUP$1).forEach(listGroup => {
+      SelectorEngine.parents(link, SELECTOR_NAV_LIST_GROUP$1).forEach((listGroup) => {
         // Set triggered links parents as active
         // With both <ul> and <nav> markup a parent is the previous sibling of any nav ancestor
-        SelectorEngine.prev(listGroup, `${SELECTOR_NAV_LINKS}, ${SELECTOR_LIST_ITEMS}`).forEach(item => item.classList.add(CLASS_NAME_ACTIVE$1)); // Handle special case when .nav-link is inside .nav-item
+        SelectorEngine.prev(listGroup, `${SELECTOR_NAV_LINKS}, ${SELECTOR_LIST_ITEMS}`).forEach(
+          (item) => item.classList.add(CLASS_NAME_ACTIVE$1),
+        ); // Handle special case when .nav-link is inside .nav-item
 
-        SelectorEngine.prev(listGroup, SELECTOR_NAV_ITEMS).forEach(navItem => {
-          SelectorEngine.children(navItem, SELECTOR_NAV_LINKS).forEach(item => item.classList.add(CLASS_NAME_ACTIVE$1));
+        SelectorEngine.prev(listGroup, SELECTOR_NAV_ITEMS).forEach((navItem) => {
+          SelectorEngine.children(navItem, SELECTOR_NAV_LINKS).forEach((item) =>
+            item.classList.add(CLASS_NAME_ACTIVE$1),
+          );
         });
       });
     }
 
     EventHandler.trigger(this._scrollElement, EVENT_ACTIVATE, {
-      relatedTarget: target
+      relatedTarget: target,
     });
   }
 
   _clear() {
-    SelectorEngine.find(SELECTOR_LINK_ITEMS, this._config.target).filter(node => node.classList.contains(CLASS_NAME_ACTIVE$1)).forEach(node => node.classList.remove(CLASS_NAME_ACTIVE$1));
+    SelectorEngine.find(SELECTOR_LINK_ITEMS, this._config.target)
+      .filter((node) => node.classList.contains(CLASS_NAME_ACTIVE$1))
+      .forEach((node) => node.classList.remove(CLASS_NAME_ACTIVE$1));
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -4524,7 +4687,6 @@ class ScrollSpy extends BaseComponent {
       data[config]();
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
@@ -4532,9 +4694,8 @@ class ScrollSpy extends BaseComponent {
  * ------------------------------------------------------------------------
  */
 
-
 EventHandler.on(window, EVENT_LOAD_DATA_API, () => {
-  SelectorEngine.find(SELECTOR_DATA_SPY).forEach(spy => new ScrollSpy(spy));
+  SelectorEngine.find(SELECTOR_DATA_SPY).forEach((spy) => new ScrollSpy(spy));
 });
 /**
  * ------------------------------------------------------------------------
@@ -4574,7 +4735,8 @@ const SELECTOR_DROPDOWN = '.dropdown';
 const SELECTOR_NAV_LIST_GROUP = '.nav, .list-group';
 const SELECTOR_ACTIVE = '.active';
 const SELECTOR_ACTIVE_UL = ':scope > li > .active';
-const SELECTOR_DATA_TOGGLE = '[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]';
+const SELECTOR_DATA_TOGGLE =
+  '[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]';
 const SELECTOR_DROPDOWN_TOGGLE = '.dropdown-toggle';
 const SELECTOR_DROPDOWN_ACTIVE_CHILD = ':scope > .dropdown-menu .active';
 /**
@@ -4589,9 +4751,12 @@ class Tab extends BaseComponent {
     return NAME$1;
   } // Public
 
-
   show() {
-    if (this._element.parentNode && this._element.parentNode.nodeType === Node.ELEMENT_NODE && this._element.classList.contains(CLASS_NAME_ACTIVE)) {
+    if (
+      this._element.parentNode &&
+      this._element.parentNode.nodeType === Node.ELEMENT_NODE &&
+      this._element.classList.contains(CLASS_NAME_ACTIVE)
+    ) {
       return;
     }
 
@@ -4601,19 +4766,24 @@ class Tab extends BaseComponent {
     const listElement = this._element.closest(SELECTOR_NAV_LIST_GROUP);
 
     if (listElement) {
-      const itemSelector = listElement.nodeName === 'UL' || listElement.nodeName === 'OL' ? SELECTOR_ACTIVE_UL : SELECTOR_ACTIVE;
+      const itemSelector =
+        listElement.nodeName === 'UL' || listElement.nodeName === 'OL'
+          ? SELECTOR_ACTIVE_UL
+          : SELECTOR_ACTIVE;
       previous = SelectorEngine.find(itemSelector, listElement);
       previous = previous[previous.length - 1];
     }
 
-    const hideEvent = previous ? EventHandler.trigger(previous, EVENT_HIDE$1, {
-      relatedTarget: this._element
-    }) : null;
+    const hideEvent = previous
+      ? EventHandler.trigger(previous, EVENT_HIDE$1, {
+          relatedTarget: this._element,
+        })
+      : null;
     const showEvent = EventHandler.trigger(this._element, EVENT_SHOW$1, {
-      relatedTarget: previous
+      relatedTarget: previous,
     });
 
-    if (showEvent.defaultPrevented || hideEvent !== null && hideEvent.defaultPrevented) {
+    if (showEvent.defaultPrevented || (hideEvent !== null && hideEvent.defaultPrevented)) {
       return;
     }
 
@@ -4621,10 +4791,10 @@ class Tab extends BaseComponent {
 
     const complete = () => {
       EventHandler.trigger(previous, EVENT_HIDDEN$1, {
-        relatedTarget: this._element
+        relatedTarget: this._element,
       });
       EventHandler.trigger(this._element, EVENT_SHOWN$1, {
-        relatedTarget: previous
+        relatedTarget: previous,
       });
     };
 
@@ -4635,9 +4805,11 @@ class Tab extends BaseComponent {
     }
   } // Private
 
-
   _activate(element, container, callback) {
-    const activeElements = container && (container.nodeName === 'UL' || container.nodeName === 'OL') ? SelectorEngine.find(SELECTOR_ACTIVE_UL, container) : SelectorEngine.children(container, SELECTOR_ACTIVE);
+    const activeElements =
+      container && (container.nodeName === 'UL' || container.nodeName === 'OL')
+        ? SelectorEngine.find(SELECTOR_ACTIVE_UL, container)
+        : SelectorEngine.children(container, SELECTOR_ACTIVE);
     const active = activeElements[0];
     const isTransitioning = callback && active && active.classList.contains(CLASS_NAME_FADE$1);
 
@@ -4655,7 +4827,10 @@ class Tab extends BaseComponent {
   _transitionComplete(element, active, callback) {
     if (active) {
       active.classList.remove(CLASS_NAME_ACTIVE);
-      const dropdownChild = SelectorEngine.findOne(SELECTOR_DROPDOWN_ACTIVE_CHILD, active.parentNode);
+      const dropdownChild = SelectorEngine.findOne(
+        SELECTOR_DROPDOWN_ACTIVE_CHILD,
+        active.parentNode,
+      );
 
       if (dropdownChild) {
         dropdownChild.classList.remove(CLASS_NAME_ACTIVE);
@@ -4688,7 +4863,9 @@ class Tab extends BaseComponent {
       const dropdownElement = element.closest(SELECTOR_DROPDOWN);
 
       if (dropdownElement) {
-        SelectorEngine.find(SELECTOR_DROPDOWN_TOGGLE, dropdownElement).forEach(dropdown => dropdown.classList.add(CLASS_NAME_ACTIVE));
+        SelectorEngine.find(SELECTOR_DROPDOWN_TOGGLE, dropdownElement).forEach((dropdown) =>
+          dropdown.classList.add(CLASS_NAME_ACTIVE),
+        );
       }
 
       element.setAttribute('aria-expanded', true);
@@ -4698,7 +4875,6 @@ class Tab extends BaseComponent {
       callback();
     }
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -4713,14 +4889,12 @@ class Tab extends BaseComponent {
       }
     });
   }
-
 }
 /**
  * ------------------------------------------------------------------------
  * Data Api implementation
  * ------------------------------------------------------------------------
  */
-
 
 EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_TOGGLE, function (event) {
   if (['A', 'AREA'].includes(this.tagName)) {
@@ -4774,12 +4948,12 @@ const CLASS_NAME_SHOWING = 'showing';
 const DefaultType = {
   animation: 'boolean',
   autohide: 'boolean',
-  delay: 'number'
+  delay: 'number',
 };
 const Default = {
   animation: true,
   autohide: true,
-  delay: 5000
+  delay: 5000,
 };
 /**
  * ------------------------------------------------------------------------
@@ -4798,7 +4972,6 @@ class Toast extends BaseComponent {
     this._setListeners();
   } // Getters
 
-
   static get DefaultType() {
     return DefaultType;
   }
@@ -4810,7 +4983,6 @@ class Toast extends BaseComponent {
   static get NAME() {
     return NAME;
   } // Public
-
 
   show() {
     const showEvent = EventHandler.trigger(this._element, EVENT_SHOW);
@@ -4835,7 +5007,6 @@ class Toast extends BaseComponent {
 
     this._element.classList.remove(CLASS_NAME_HIDE); // @deprecated
 
-
     reflow(this._element);
 
     this._element.classList.add(CLASS_NAME_SHOW);
@@ -4859,7 +5030,6 @@ class Toast extends BaseComponent {
     const complete = () => {
       this._element.classList.add(CLASS_NAME_HIDE); // @deprecated
 
-
       this._element.classList.remove(CLASS_NAME_SHOWING);
 
       this._element.classList.remove(CLASS_NAME_SHOW);
@@ -4882,11 +5052,11 @@ class Toast extends BaseComponent {
     super.dispose();
   } // Private
 
-
   _getConfig(config) {
-    config = { ...Default,
+    config = {
+      ...Default,
       ...Manipulator.getDataAttributes(this._element),
-      ...(typeof config === 'object' && config ? config : {})
+      ...(typeof config === 'object' && config ? config : {}),
     };
     typeCheckConfig(NAME, config, this.constructor.DefaultType);
     return config;
@@ -4935,17 +5105,16 @@ class Toast extends BaseComponent {
   }
 
   _setListeners() {
-    EventHandler.on(this._element, EVENT_MOUSEOVER, event => this._onInteraction(event, true));
-    EventHandler.on(this._element, EVENT_MOUSEOUT, event => this._onInteraction(event, false));
-    EventHandler.on(this._element, EVENT_FOCUSIN, event => this._onInteraction(event, true));
-    EventHandler.on(this._element, EVENT_FOCUSOUT, event => this._onInteraction(event, false));
+    EventHandler.on(this._element, EVENT_MOUSEOVER, (event) => this._onInteraction(event, true));
+    EventHandler.on(this._element, EVENT_MOUSEOUT, (event) => this._onInteraction(event, false));
+    EventHandler.on(this._element, EVENT_FOCUSIN, (event) => this._onInteraction(event, true));
+    EventHandler.on(this._element, EVENT_FOCUSOUT, (event) => this._onInteraction(event, false));
   }
 
   _clearTimeout() {
     clearTimeout(this._timeout);
     this._timeout = null;
   } // Static
-
 
   static jQueryInterface(config) {
     return this.each(function () {
@@ -4960,7 +5129,6 @@ class Toast extends BaseComponent {
       }
     });
   }
-
 }
 
 enableDismissTrigger(Toast);
@@ -4973,5 +5141,18 @@ enableDismissTrigger(Toast);
 
 defineJQueryPlugin(Toast);
 
-export { Alert, Button, Carousel, Collapse, Dropdown, Modal, Offcanvas, Popover, ScrollSpy, Tab, Toast, Tooltip };
+export {
+  Alert,
+  Button,
+  Carousel,
+  Collapse,
+  Dropdown,
+  Modal,
+  Offcanvas,
+  Popover,
+  ScrollSpy,
+  Tab,
+  Toast,
+  Tooltip,
+};
 //# sourceMappingURL=bootstrap.esm.js.map

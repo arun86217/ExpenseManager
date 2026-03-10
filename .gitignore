@@ -1,0 +1,6 @@
+db/*
+format.py
+.prettierrc
+php-cs-fixer-v3.phar
+*.cache
+config.php

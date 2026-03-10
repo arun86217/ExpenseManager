@@ -1,0 +1,16 @@
+<?php
+
+/* DATABASE CONFIGURATION */
+
+define('DB_HOST', 'DB_HOST');
+define('DB_USER', 'DB_USER');
+define('DB_PASS', 'DB_PASS');
+define('DB_NAME', 'DB_NAME');
+
+/* MYSQL OPTIONS */
+
+define('DB_CHARSET', 'utf8mb4');
+
+/* ERROR MODE */
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
